@@ -5442,6 +5442,34 @@ Author: mlgm
 Icon: https://mlgm66.github.io/icon/clippa.png
 Name: Clippa
 
+Package: com.mlgm.clippa.shells
+Version: 1.0
+Architecture: iphoneos-arm64
+Maintainer: mlgm
+Installed-Size: 31208
+Filename: ./debs/com.mlgm.clippa.shells_1.0_iphoneos-arm64.deb
+Size: 30415452
+MD5sum: b7ed6324eb7131572e809a3271c68da8
+SHA1: 89a46e408005d41d731a49d6ca5df99a59c2bd05
+SHA256: 656f76a50fa44c3641797ecf22578debf09f2e96bbd385ca607544b4d76af12b
+Section: Addons
+Description: Clippa 带壳截图所使用的机壳图片
+Name: Clippa 图片资源�
+
+Package: com.mlgm.clippa.shells
+Version: 1.0
+Architecture: iphoneos-arm64e
+Maintainer: mlgm
+Installed-Size: 31208
+Filename: ./debs/com.mlgm.clippa.shells_1.0_iphoneos-arm64e.deb
+Size: 30415212
+MD5sum: 5f5173d106fdbbe57920fcb7f410d6fb
+SHA1: 14115c5c9241775f44b8677188f0bb179187439b
+SHA256: 8b565bb1b9eccea197f2014960bb2f658ec2fcda0d8e9d4abf82f9c5877bb929
+Section: Addons
+Description: Clippa 带壳截图所使用的机壳图片
+Name: Clippa 图片资源�
+
 Package: com.mlgm.filzacrack
 Version: 1.0
 Architecture: iphoneos-arm64e
