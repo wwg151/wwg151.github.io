@@ -9561,6 +9561,44 @@ Name: 静音响铃
 Sileodepiction: https://temple002.github.io/zhuifeng/depictions/allowringinmute.json
 
 Package: com.zhuifeng.dateinfo
+Version: 1.3.10
+Architecture: iphoneos-arm64e
+Maintainer: zhuifeng
+Installed-Size: 792
+Depends: firmware (>= 15.0), mobilesubstrate | ellekit, preferenceloader
+Filename: ./debs/com.zhuifeng.dateinfo_1.3.10_iphoneos-arm64e.deb
+Size: 119576
+MD5sum: 481d26d5a5c2b60e21eed188b0a5ce82
+SHA1: 2ded9f5a46930058e8be94e0dd5c1314877a90d9
+SHA256: 8673a62e53237c320e980fc94ad55ab273364c6d607452967de31f3f4546768a
+Section: Tweaks
+Description: 轻点状态栏时间，展开带尖角的胶囊显示日期、星期、时分秒与实时网速，状态栏本身一个像素都不改动。
+Author: zhuifeng
+Depiction: https://temple002.github.io/zhuifeng/depictions/dateinfo.html
+Icon: https://temple002.github.io/zhuifeng/depictions/dateinfo/icon.png
+Name: 快捷时间胶囊
+Sileodepiction: https://temple002.github.io/zhuifeng/depictions/dateinfo.json
+
+Package: com.zhuifeng.dateinfo
+Version: 1.3.10
+Architecture: iphoneos-arm64
+Maintainer: zhuifeng
+Installed-Size: 792
+Depends: firmware (>= 15.0), mobilesubstrate | ellekit, preferenceloader
+Filename: ./debs/com.zhuifeng.dateinfo_1.3.10_iphoneos-arm64.deb
+Size: 119688
+MD5sum: fd177e2efd6d4f0688c77dbff644d29f
+SHA1: 6f8e7dd77fd1f152aef95fad0898a1781ae77b74
+SHA256: 84bbd1fffa91b2da2c7d965d0994a660e371018ab22c5a1859aedf50b0af7144
+Section: Tweaks
+Description: 轻点状态栏时间，展开带尖角的胶囊显示日期、星期、时分秒与实时网速，状态栏本身一个像素都不改动。
+Author: zhuifeng
+Depiction: https://temple002.github.io/zhuifeng/depictions/dateinfo.html
+Icon: https://temple002.github.io/zhuifeng/depictions/dateinfo/icon.png
+Name: 快捷时间胶囊
+Sileodepiction: https://temple002.github.io/zhuifeng/depictions/dateinfo.json
+
+Package: com.zhuifeng.dateinfo
 Version: 1.3.8
 Architecture: iphoneos-arm64
 Maintainer: zhuifeng
@@ -10227,6 +10265,38 @@ Author: Junhong
 Name: 红果净化
 
 Package: hongguofn
+Version: 2.2.12
+Architecture: iphoneos-arm64
+Maintainer: Junhong
+Installed-Size: 15776
+Filename: ./debs/hongguofn_2.2.12_iphoneos-arm64.deb
+Size: 8060664
+MD5sum: 62a37759a0a0d0eb517663c059e2d00a
+SHA1: ff541c243ea0d0433578f931f7586fefd0d82488
+SHA256: f624e34b2168d704179b8e84e835299153d1370da7da6cc10430c027349516cd
+Section: Tweaks
+Description: 适用于红果短剧与红果漫剧，支持液态玻璃底栏、界面净化、广告控制、播放增强与视频保存。
+Author: Junhong
+Icon: https://huayuarc.github.io/icon/hongguo.png
+Name: 红果净化
+
+Package: hongguofn
+Version: 2.2.12
+Architecture: iphoneos-arm64e
+Maintainer: Junhong
+Installed-Size: 15920
+Filename: ./debs/hongguofn_2.2.12_iphoneos-arm64e.deb
+Size: 8109876
+MD5sum: 68d8bc4cafcc043cbb8e57634226fa2e
+SHA1: 007444d131081e82e231d35ca5146873687c7d66
+SHA256: e4f1e312ccc4d0027a60a30817d2fb4504326d3b0b988a53e9fd936da1b79a09
+Section: Tweaks
+Description: 适用于红果短剧与红果漫剧，支持液态玻璃底栏、界面净化、广告控制、播放增强与视频保存。
+Author: Junhong
+Icon: https://huayuarc.github.io/icon/hongguo.png
+Name: 红果净化
+
+Package: hongguofn
 Version: 2.2.6
 Architecture: iphoneos-arm64e
 Maintainer: Junhong
@@ -10410,6 +10480,74 @@ Description: 闲鱼广告与页面净化、后台原样编辑商品、会员经�
 Author: junhong
 Icon: https://apt.mjh.im/assets/im.mjh.xianyuadblock/icon.png
 Name: 闲鱼助手
+
+Package: iya.banana.ios27animation
+Version: 1.0.12-1
+Architecture: iphoneos-arm64
+Maintainer: Banana
+Installed-Size: 4148
+Depends: firmware (>= 15.0), firmware (<< 19.0), mobilesubstrate, preferenceloader
+Filename: ./debs/iya.banana.ios27animation_1.0.12-1_iphoneos-arm64.deb
+Size: 1043964
+MD5sum: 90743bf39a630450eec76fe498beb8c4
+SHA1: 197239e4984e86f5d15e51c767e19e8b412c3db9
+SHA256: c2ddf855a87568cfbc3aa3ae4d64b6222290630b5eb417dd687ac1e9c30b50d3
+Section: Tweaks
+Description: iOS27-inspired system animations for iOS15-18. Purchase and device activation required.
+Author: Banana
+Icon: https://huayuarc.github.io/icon/ios27animation.png
+Name: iOS27 Animation
+
+Package: iya.banana.ios27animation
+Version: 1.0.12-1
+Architecture: iphoneos-arm64e
+Maintainer: Banana
+Installed-Size: 4144
+Depends: firmware (>= 15.0), firmware (<< 19.0), mobilesubstrate, preferenceloader
+Filename: ./debs/iya.banana.ios27animation_1.0.12-1_iphoneos-arm64e.deb
+Size: 1043160
+MD5sum: fb0705092d8df5ca44f9981cebc880c1
+SHA1: c4705a3905cc1ebd926d310398f0490af7603d6f
+SHA256: d21253fcbed7155a36bf80bae93aec768a4ce072d7c71ecfeb2e8a7585ca8a51
+Section: Tweaks
+Description: iOS27-inspired system animations for iOS15-18. Purchase and device activation required.
+Author: Banana
+Icon: https://huayuarc.github.io/icon/ios27animation.png
+Name: iOS27 Animation
+
+Package: iya.banana.ios27animation
+Version: 1.0.14-1
+Architecture: iphoneos-arm64
+Maintainer: Banana
+Installed-Size: 4148
+Depends: firmware (>= 15.0), firmware (<< 19.0), mobilesubstrate, preferenceloader
+Filename: ./debs/iya.banana.ios27animation_1.0.14-1_iphoneos-arm64.deb
+Size: 1245592
+MD5sum: a1aa927fffc917931de17ebaffa262b6
+SHA1: 4e4c0f2710e57e4f83a84d38a49a46aa39164940
+SHA256: 58f434b81862e7e7f3c2c4ba7551993b09c093443ef2cb6b1436ce6ebe9be79d
+Section: Tweaks
+Description: 为ios15-18带来ios27风格的系统动画。iOS27-inspired system animations for iOS15-18. Purchase and device activation required.
+Author: Banana
+Icon: https://huayuarc.github.io/icon/ios27animation.png
+Name: iOS27 Animation
+
+Package: iya.banana.ios27animation
+Version: 1.0.14-1
+Architecture: iphoneos-arm64e
+Maintainer: Banana
+Installed-Size: 4144
+Depends: firmware (>= 15.0), firmware (<< 19.0), mobilesubstrate, preferenceloader
+Filename: ./debs/iya.banana.ios27animation_1.0.14-1_iphoneos-arm64e.deb
+Size: 1243672
+MD5sum: 44094185d97111307d9f26707671abf3
+SHA1: 49e2cf13201e1598bd6856dfd4834abc1598b07c
+SHA256: 252992e1d7a679ceb8c79db94a2d65a78c055b183c6bed933e4aa2e2cbcb2582
+Section: Tweaks
+Description: 为ios15-18带来ios27风格的系统动画。iOS27-inspired system animations for iOS15-18. Purchase and device activation required.
+Author: Banana
+Icon: https://huayuarc.github.io/icon/ios27animation.png
+Name: iOS27 Animation
 
 Package: jetsamunlimited
 Version: 1.0
