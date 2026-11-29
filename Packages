@@ -11881,10 +11881,10 @@ Architecture: iphoneos-arm64e
 Maintainer: wwg151 <wwg151@users.noreply.github.com>
 Depends: firmware (>= 11.0), firmware(>=12.2) | org.swift.libswift (>=5.0), coreutils (>= 8.30-1), dpkg (>= 1.19.4-1), apt (>= 1.8.2), libzstd1
 Filename: ./debs/org.coolstar.sileo_2.5.1-18_iphoneos-arm64e.deb
-Size: 3519192
-MD5sum: 9a7a95a45bfcc521a58a1240999b826d
-SHA1: 200c16516dbe34bec69b4a68ceb02dbac1a6af68
-SHA256: 801175735ed1fc9a7536f7b09c7ab125abfc693a9aef9f93e987341101191a03
+Size: 3525812
+MD5sum: 84b0b68f437a9d0129fb3b3d5e34c040
+SHA1: 286d42798b378df0e65acaab918fcae2a9a27767
+SHA256: 7aa83a7a6267ae65c5d16bce438bd30c03b60cbc23e8055ab0ede7fc759ecdce
 Section: Packaging
 Description: A modern APT package manager frontend
 Author: wwg151 <wwg151@users.noreply.github.com>
@@ -11898,10 +11898,10 @@ Architecture: iphoneos-arm64
 Maintainer: wwg151 <wwg151@users.noreply.github.com>
 Depends: firmware (>= 11.0), firmware(>=12.2) | org.swift.libswift (>=5.0), coreutils (>= 8.30-1), dpkg (>= 1.19.4-1), apt (>= 1.8.2), libzstd1
 Filename: ./debs/org.coolstar.sileo_2.5.1-18_iphoneos-arm64.deb
-Size: 3488736
-MD5sum: dc2e805fc51084ab7a65c5c5b94c2aa1
-SHA1: af26ddde9e5ca3b4c3dd5e8065ad1277c7f5b938
-SHA256: 58f40c34a0c578623e4782d588ff517e01580187592dce65c1c529d8c17d1498
+Size: 3491780
+MD5sum: 78c821c45bd0207070e7ae774552e6b9
+SHA1: 6b7928c542b8fb5bee13ed6cce77b91b11508f3c
+SHA256: 2ed7277cf1da855b83846118beefc895ca4c2f2e6e175323a32724ad902f0fcf
 Section: Packaging
 Description: A modern APT package manager frontend
 Author: wwg151 <wwg151@users.noreply.github.com>
