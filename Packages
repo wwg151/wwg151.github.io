@@ -5032,6 +5032,42 @@ Author: M哥
 Icon: https://wwg151.github.io/images/islandnotice.png
 Name: IslandNotice
 
+SileoDepiction: https://wwg151.github.io/depictions/com.mg.islandnotice/depiction.json
+Package: com.mg.islandnotice
+Version: 1.1.5
+Architecture: iphoneos-arm64e
+Maintainer: M哥
+Installed-Size: 619
+Depends: firmware (>= 16.0), preferenceloader, mobilesubstrate
+Filename: ./debs/com.mg.islandnotice_1.1.5_iphoneos-arm64e.deb
+Size: 187718
+MD5sum: db4fb59002a98cef0987b7e861ec606f
+SHA1: 6f1b48984c4410da30b69f7a961e0ed6087bc52e
+SHA256: 241d9106280eb551ea6406e8f121c08e84c500be6118d3cd9ea0958025d3315f
+Section: Tweaks
+Description: 为刘海屏 iPhone 打造的系统通知横幅岛屿样式与本地预览；其他机型未验证，请自行测试后再使用。
+Author: M哥
+Icon: https://wwg151.github.io/images/islandnotice.png
+Name: IslandNotice
+
+SileoDepiction: https://wwg151.github.io/depictions/com.mg.islandnotice/depiction.json
+Package: com.mg.islandnotice
+Version: 1.1.5
+Architecture: iphoneos-arm64
+Maintainer: M哥
+Installed-Size: 1244
+Depends: firmware (>= 16.0), preferenceloader, mobilesubstrate
+Filename: ./debs/com.mg.islandnotice_1.1.5_iphoneos-arm64.deb
+Size: 273756
+MD5sum: 2858a2f4494f484634dbf876f8a86b27
+SHA1: 6edeef7d32777dd6979774a0b6456b49ddc80bd2
+SHA256: d0d31cd810235898c1f1f2c12e5ecfc2c6fd1310abadeca9aeb0615dfbbfe278
+Section: Tweaks
+Description: 为刘海屏 iPhone 打造的系统通知横幅岛屿样式与本地预览；其他机型未验证，请自行测试后再使用。
+Author: M哥
+Icon: https://wwg151.github.io/images/islandnotice.png
+Name: IslandNotice
+
 Package: com.mg.llvodprobe
 Version: 0.3.0
 Architecture: iphoneos-arm64e
