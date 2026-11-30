@@ -2263,6 +2263,40 @@ Description: Adds a Show Hidden Files toggle to the Files app browse menu.
 Author: crctdd
 Name: FileEnhan
 
+Package: com.crctdd.ios27animation
+Version: 0.1.5
+Architecture: iphoneos-arm64e
+Maintainer: crctdd
+Installed-Size: 204
+Depends: mobilesubstrate, firmware (>= 15.0)
+Conflicts: com.bazik1337.ios2627anims, com.bazik.codexgenie27, com.bazik.genie27
+Filename: ./debs/com.crctdd.ios27animation_0.1.5_iphoneos-arm64e.deb
+Size: 21496
+MD5sum: f21fc9f537af3150a3fcd1ba2cdc145f
+SHA1: 3c60a69d4313240b8a88837fe2853a35b4d0d08f
+SHA256: 8f3143b5207b9a5b9985e91aab54241bb83858af77be141f2e89214ed4235e12
+Section: Tweaks
+Description: iOS27过渡动画；无设置项。(支持iOS 15-17)
+Author: crctdd
+Name: iOS27 Animation
+
+Package: com.crctdd.ios27animation
+Version: 0.1.5
+Architecture: iphoneos-arm64
+Maintainer: crctdd
+Installed-Size: 204
+Depends: mobilesubstrate, firmware (>= 15.0)
+Conflicts: com.bazik1337.ios2627anims, com.bazik.codexgenie27, com.bazik.genie27
+Filename: ./debs/com.crctdd.ios27animation_0.1.5_iphoneos-arm64.deb
+Size: 21568
+MD5sum: 912d0f696ab303eb0c6d4d316d8138ea
+SHA1: 8e2ea2931d68362f9b6b060c2b8b008acccff802
+SHA256: 9d40cb64a5699a5dba2483439c708073b1b9fd895bc419267e6abf30d261eab4
+Section: Tweaks
+Description: iOS27过渡动画；无设置项。(支持iOS 15-17)
+Author: crctdd
+Name: iOS27 Animation
+
 Package: com.crctdd.stayalivelite
 Version: 0.3.2
 Architecture: iphoneos-arm64
