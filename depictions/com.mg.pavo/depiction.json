@@ -22,6 +22,24 @@
       "views" : [
         {
           "class" : "DepictionHeaderView",
+          "title" : "1.0.7"
+        },
+        {
+          "class" : "DepictionMarkdownView",
+          "markdown" : "1.修复6×6、6×7主屏自动行距和末行留白，使各行均匀排列，并与Dock保持合适间距。  \n2.修复六列布局下自定义缩放时图标名称贴得过近的问题。  \n3.修复5×5、5×6布局下文件夹图标偏小的问题。  \n4.修复Pavo快捷模块在控制中心的显示与移除行为，并新增系统静音模块开关。开启后可在「更多控制」中手动添加。",
+          "repoDockNoteSource" : "1.修复6×6、6×7主屏自动行距和末行留白，使各行均匀排列，并与Dock保持合适间距。\n2.修复六列布局下自定义缩放时图标名称贴得过近的问题。\n3.修复5×5、5×6布局下文件夹图标偏小的问题。\n4.修复Pavo快捷模块在控制中心的显示与移除行为，并新增系统静音模块开关。开启后可在「更多控制」中手动添加。",
+          "useSpacing" : true
+        },
+        {
+          "class" : "DepictionSubheaderView",
+          "title" : "更新日期：2026-12-04",
+          "useBoldText" : false
+        },
+        {
+          "class" : "DepictionSeparatorView"
+        },
+        {
+          "class" : "DepictionHeaderView",
           "title" : "1.0.6"
         },
         {
