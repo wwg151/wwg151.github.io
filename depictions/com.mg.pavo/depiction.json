@@ -20,6 +20,24 @@
       "tabname" : "更新日志",
       "views" : [
         {
+          "class" : "DepictionHeaderView",
+          "title" : "1.0.5"
+        },
+        {
+          "class" : "DepictionMarkdownView",
+          "markdown" : "1.修复减少 Dock 图标数量后，图标名称与图标错位的问题。  \n2.优化自定义图标缩放，修复上滑回桌面时图标短暂闪成小圆的问题。  \n3.修复自定义桌面网格行列数后，上滑回桌面时图标落点上下偏移的问题。  \n4.控制中心的亮度和音量滑块百分比支持自定义字号与颜色。  \n5.修复点按桌面空白处锁屏后，屏幕未熄灭的问题。",
+          "repoDockNoteSource" : "1.修复减少 Dock 图标数量后，图标名称与图标错位的问题。\n2.优化自定义图标缩放，修复上滑回桌面时图标短暂闪成小圆的问题。\n3.修复自定义桌面网格行列数后，上滑回桌面时图标落点上下偏移的问题。\n4.控制中心的亮度和音量滑块百分比支持自定义字号与颜色。\n5.修复点按桌面空白处锁屏后，屏幕未熄灭的问题。",
+          "useSpacing" : true
+        },
+        {
+          "class" : "DepictionSubheaderView",
+          "title" : "更新日期：2026-12-04",
+          "useBoldText" : false
+        },
+        {
+          "class" : "DepictionSeparatorView"
+        },
+        {
           "class" : "DepictionSubheaderView",
           "title" : "1.0.0"
         },
