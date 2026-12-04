@@ -8320,6 +8320,42 @@ Description: File Manager for iPhone, iPad, iPod Touch. Supports iOS 15+. This v
 Author: TIGI Software
 Name: Filza File Manager 64-bit
 
+Package: com.tsangbaby.galaxy
+Version: 0.9.6
+Architecture: iphoneos-arm64e
+Maintainer: Tsangbaby
+Installed-Size: 3260
+Depends: firmware (>= 15.0), preferenceloader
+Filename: ./debs/com.tsangbaby.galaxy_0.9.6_iphoneos-arm64e.deb
+Size: 720300
+MD5sum: 944942aa2dc674d273ab4a9d485dd003
+SHA1: d825af59008b431a87003f87a4a83c7f552bf316
+SHA256: a29acbc3811f51c992cd19d8bd17182898b9f0eb9a2e1277f1c194fba8b6f1cd
+Section: Tweaks
+Description: Independent circular app launcher for iOS 15 and later.
+Author: Tsangbaby
+Icon: https://tsangbaby.github.io/Icon/Galaxy.png
+Name: Galaxy
+Sileodepiction: https://tsangbaby.github.io/depictions/com.tsangbaby.galaxy/depiction.json
+
+Package: com.tsangbaby.galaxy
+Version: 0.9.6
+Architecture: iphoneos-arm64
+Maintainer: Tsangbaby
+Installed-Size: 3260
+Depends: firmware (>= 15.0), preferenceloader
+Filename: ./debs/com.tsangbaby.galaxy_0.9.6_iphoneos-arm64.deb
+Size: 721000
+MD5sum: 95636ceda2dbc68842700ed59426ffb9
+SHA1: 23eec205262e2a427b5cfbbfb9cbb3229fceb516
+SHA256: a191fbb630a27fac9fa0ebc4df8d0e12ce5bb5e46877f0ec72a57a883556d28f
+Section: Tweaks
+Description: Independent circular app launcher for iOS 15 and later.
+Author: Tsangbaby
+Icon: https://tsangbaby.github.io/Icon/Galaxy.png
+Name: Galaxy
+Sileodepiction: https://tsangbaby.github.io/depictions/com.tsangbaby.galaxy/depiction.json
+
 Package: com.turann.randy420.appfetch
 Version: 0.1
 Architecture: iphoneos-arm64
