@@ -11140,6 +11140,36 @@ Description: 破解版iOS系统清理工具，默认简体中文。
 Author: Ivano Bilenchi
 Name: iCleaner Pro(rootless)
 
+Package: im.mjh.wcduostyle
+Version: 1.3.0
+Architecture: iphoneos-arm64
+Maintainer: Junhong
+Installed-Size: 692
+Filename: ./debs/im.mjh.wcduostyle_1.3.0_iphoneos-arm64.deb
+Size: 284226
+MD5sum: aed7fa425e2e7a3a2466b8262686f645
+SHA1: 5f574eac16d2b80769abe3fb09da49cb534db913
+SHA256: 8873a2660df8b01c82e6a08e8188d65eef33562d7f4423819e4948862865e804
+Section: Tweaks
+Description: 启用微信液态玻璃样式，iOS 26+ 走原生玻璃，低版本系统自动补齐仿液态玻璃，修正低系统渐隐黑底并修正安全区与角标。
+Author: Junhong
+Name: WCDuoStyle
+
+Package: im.mjh.wcduostyle.roothide
+Version: 1.3.0
+Architecture: iphoneos-arm64e
+Maintainer: Junhong
+Installed-Size: 692
+Filename: ./debs/im.mjh.wcduostyle.roothide_1.3.0_iphoneos-arm64e.deb
+Size: 285622
+MD5sum: 7b469cdc4e447c992edc102751063e5f
+SHA1: de448969e82de01478bb532e96a418f84593467e
+SHA256: bd809910e1788b3eff6e5c3600efb04e899e24fab8ddcb9da8f4f0461aa04b54
+Section: Tweaks
+Description: 启用微信液态玻璃样式，iOS 26+ 走原生玻璃，低版本系统自动补齐仿液态玻璃，修正低系统渐隐黑底并修正安全区与角标。
+Author: Junhong
+Name: WCDuoStyle (Roothide)
+
 Package: im.mjh.xianyuadblock
 Version: 3.2.5
 Architecture: iphoneos-arm64e
