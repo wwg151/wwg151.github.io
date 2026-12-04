@@ -4963,6 +4963,42 @@ Author: Mallin
 Icon: https://huayuarc.github.io/icon/WiFiStrongest@3x.png
 Name: WiFi 自动优选
 
+Package: com.mallin.wifistrongest
+Version: 1.1.0
+Architecture: iphoneos-arm64
+Maintainer: Mallin
+Installed-Size: 1060
+Depends: firmware (>= 16.0), preferenceloader
+Filename: ./debs/com.mallin.wifistrongest_1.1.0_iphoneos-arm64.deb
+Size: 135028
+MD5sum: 9e29c82a31ca51c3f3dfea0fa587a070
+SHA1: 6ce9332261327f56ca2aa50cf3e03d5ed8a32b1b
+SHA256: 8d9b11d545799efbdcad82674c02d649572a8693543be66e5cb52748ad578008
+Section: Tweaks
+Description: WiFi自动优选：在已保存连接过的WiFi里面自动选择最强信号的的WiFi连接，当前只有一个WiFi且信号或者无网络时则自动切换到蜂窝网络！
+Tag: role::enduser
+Author: Mallin
+Icon: https://mallinrepo.pages.dev/depictions/WiFiStrongest/icon.png
+Name: WiFi 自动优选
+
+Package: com.mallin.wifistrongest
+Version: 1.1.0
+Architecture: iphoneos-arm64e
+Maintainer: Mallin
+Installed-Size: 1060
+Depends: firmware (>= 16.0), preferenceloader
+Filename: ./debs/com.mallin.wifistrongest_1.1.0_iphoneos-arm64e.deb
+Size: 135156
+MD5sum: 9206404c30daee3ffe7b32e1a4344904
+SHA1: 0c26521a1c68c2e34c7989559534233a1062aa4e
+SHA256: 65c9cee6ba4e668f464c565bf98b77e18ccc6f34b8b17bd27e30c23318c574bd
+Section: Tweaks
+Description: WiFi自动优选：在已保存连接过的WiFi里面自动选择最强信号的的WiFi连接，当前只有一个WiFi且信号或者无网络时则自动切换到蜂窝网络！
+Tag: role::enduser
+Author: Mallin
+Icon: https://mallinrepo.pages.dev/depictions/WiFiStrongest/icon.png
+Name: WiFi 自动优选
+
 SileoDepiction: https://wwg151.github.io/depictions/com.mg.adskip/depiction.json
 Package: com.mg.adskip
 Version: 1.3.0
