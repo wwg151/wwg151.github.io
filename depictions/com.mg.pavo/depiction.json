@@ -1,6 +1,7 @@
 {
   "class" : "DepictionTabView",
   "minVersion" : "0.4",
+  "repoDockAuthor" : "M哥",
   "repoDockChangelog" : 1,
   "repoDockControlDescription" : "Pavo 1.0.0：模块化 iOS 美化与系统增强。",
   "tabs" : [
@@ -46,8 +47,14 @@
           "markdown" : "初始发布，包含以下功能：\n\n- 锁屏：时钟样式、壁纸模糊与调暗、实时计时器背景、来电拒接。  \n- 主屏幕：网格与间距、图标名称与角标、隐藏应用、小组件、App 资源库。  \n- Dock：图标数量、背景边框、浮动 Dock、运行指示。  \n- 状态栏与通知：时间日期格式、实时网速、通知外观。  \n- 控制中心、电池详情、Wi-Fi 分享二维码。  \n- 影音与拍摄：锁屏播放器、录像补光和相机设置。  \n- 常用应用：电话、信息、Safari、备忘录、系统设置。",
           "repoDockNoteSource" : "初始发布，包含以下功能：\n\n- 锁屏：时钟样式、壁纸模糊与调暗、实时计时器背景、来电拒接。\n- 主屏幕：网格与间距、图标名称与角标、隐藏应用、小组件、App 资源库。\n- Dock：图标数量、背景边框、浮动 Dock、运行指示。\n- 状态栏与通知：时间日期格式、实时网速、通知外观。\n- 控制中心、电池详情、Wi-Fi 分享二维码。\n- 影音与拍摄：锁屏播放器、录像补光和相机设置。\n- 常用应用：电话、信息、Safari、备忘录、系统设置。",
           "useSpacing" : true
+        },
+        {
+          "class" : "DepictionSubheaderView",
+          "title" : "更新日期：2026-12-03",
+          "useBoldText" : false
         }
       ]
     }
-  ]
+  ],
+  "tintColor" : "#2E9F8E"
 }
