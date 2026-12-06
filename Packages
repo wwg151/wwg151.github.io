@@ -3047,10 +3047,10 @@ Maintainer: Fluoxetine <1103945342@users.noreply.github.com>
 Installed-Size: 183028
 Depends: firmware (>= 16.0), launchctl
 Filename: ./debs/com.fluoxetine.luros_1.0.8_iphoneos-arm64e.deb
-Size: 50865980
-MD5sum: f3d4316949a6e93098a1f44332fb3a0d
-SHA1: 46effa638e7523a64156564c2ef3a4e04830761f
-SHA256: d58826e3f91ae3af043ca2b7fd338270009d8a9f438eaeefd3e67fa577a70f68
+Size: 50866048
+MD5sum: de55f74d1d1980b6936174cbc3fa78d5
+SHA1: c1d5d7482c307df8c1b86353591e7ad12cd1e70e
+SHA256: 7317e0c593d9919f5e21e05445836d7b8992bbb47c0c860b62f3a991a71af1a9
 Section: Utilities
 Priority: optional
 Description: An on-device IDE where an agent writes, builds and installs tweaks, for roothide jailbreaks
@@ -3068,10 +3068,10 @@ Maintainer: Fluoxetine <1103945342@users.noreply.github.com>
 Installed-Size: 183028
 Depends: firmware (>= 16.0), launchctl
 Filename: ./debs/com.fluoxetine.luros_1.0.8_iphoneos-arm64.deb
-Size: 50895920
-MD5sum: 259f39a31321767fd4f0b1b27c7ec79d
-SHA1: 64c1384f5d34ada3d9cd0a21d20e631b4366412a
-SHA256: 02107662421f1c811fc4049cf30a4d40ce9d9f79d4495b053d78bc68fd95353b
+Size: 50895940
+MD5sum: 47e5f32eee04ca797b045781cc28683c
+SHA1: 3692fb73f8fd070be755e3224bedc5b1eea9c968
+SHA256: 8ee9e62a8af5b245b53b0499726e358df79657bc5e4edb896926ba3da3c54bc4
 Section: Utilities
 Priority: optional
 Description: An on-device IDE where an agent writes, builds and installs tweaks, for rootless jailbreaks
