@@ -22,6 +22,24 @@
       "views" : [
         {
           "class" : "DepictionHeaderView",
+          "title" : "1.3.0"
+        },
+        {
+          "class" : "DepictionMarkdownView",
+          "markdown" : "1.App Store：新增可关闭的「更新」标签，打开原生账户页并同步角标；支持快速切换已登录账号、隐藏指定项目和按应用屏蔽更新。  \n2.通知：锁屏和横幅新增可切换的轻磨砂玻璃，减淡灰底与白边，并优化锁屏长通知上滑时的首帧。  \n3.手势与切换器：新增侧滑回主屏、轻点底栏返回、按应用排除，以及单排平铺切换器。  \n4.系统：新增首次联网自动允许选项，改进隐藏应用的页面识别与导入校验，并完善部分 iOS 17 功能的兼容性。",
+          "repoDockNoteSource" : "1.App Store：新增可关闭的「更新」标签，打开原生账户页并同步角标；支持快速切换已登录账号、隐藏指定项目和按应用屏蔽更新。\n2.通知：锁屏和横幅新增可切换的轻磨砂玻璃，减淡灰底与白边，并优化锁屏长通知上滑时的首帧。\n3.手势与切换器：新增侧滑回主屏、轻点底栏返回、按应用排除，以及单排平铺切换器。\n4.系统：新增首次联网自动允许选项，改进隐藏应用的页面识别与导入校验，并完善部分 iOS 17 功能的兼容性。",
+          "useSpacing" : true
+        },
+        {
+          "class" : "DepictionSubheaderView",
+          "title" : "更新日期：2026-12-10",
+          "useBoldText" : false
+        },
+        {
+          "class" : "DepictionSeparatorView"
+        },
+        {
+          "class" : "DepictionHeaderView",
           "title" : "1.2.3"
         },
         {
