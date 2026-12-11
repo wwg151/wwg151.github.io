@@ -1452,6 +1452,48 @@ Icon: https://1103945342.github.io/Luros/icon.png
 Name: Luros
 Sileodepiction: https://1103945342.github.io/Luros/depiction.json
 
+Package: com.fluoxetine.luros
+Version: 1.1.1
+Architecture: iphoneos-arm64
+Maintainer: Fluoxetine <1103945342@users.noreply.github.com>
+Installed-Size: 184220
+Depends: firmware (>= 16.0), launchctl
+Filename: ./debs/com.fluoxetine.luros_1.1.1_iphoneos-arm64.deb
+Size: 51264394
+MD5sum: defa7f8d80c551ee68ee8dd7cc507d57
+SHA1: 89035560ea42ffac4b3e5896d7278af4bd539de1
+SHA256: 292641ac2a7f43283d2967059ebf396dd961c8a80b73b98942e40adbdc613613
+Section: Utilities
+Priority: optional
+Description: An on-device IDE where an agent writes, builds and installs tweaks, for rootless jailbreaks
+ Luros is an on-device IDE for jailbroken iOS: an editor, a terminal and an agent that edits, builds, packages, installs and debugs tweaks on the device itself.
+Author: Fluoxetine <1103945342@users.noreply.github.com>
+Depiction: https://1103945342.github.io/Luros/
+Icon: https://1103945342.github.io/Luros/icon.png
+Name: Luros
+Sileodepiction: https://1103945342.github.io/Luros/depiction.json
+
+Package: com.fluoxetine.luros
+Version: 1.1.1
+Architecture: iphoneos-arm64e
+Maintainer: Fluoxetine <1103945342@users.noreply.github.com>
+Installed-Size: 184220
+Depends: firmware (>= 16.0), launchctl
+Filename: ./debs/com.fluoxetine.luros_1.1.1_iphoneos-arm64e.deb
+Size: 51263904
+MD5sum: 2602a7b64bf5978cd06f98ba011da1a7
+SHA1: 7be53baca71e5207e0d72161facb89a63d23fd92
+SHA256: 86d1a01d96f027dd403bbf8b3b53cc76d96b45f5795aa9f5de8afa6b7a411e7b
+Section: Utilities
+Priority: optional
+Description: An on-device IDE where an agent writes, builds and installs tweaks, for roothide jailbreaks
+ Luros is an on-device IDE for jailbroken iOS: an editor, a terminal and an agent that edits, builds, packages, installs and debugs tweaks on the device itself.
+Author: Fluoxetine <1103945342@users.noreply.github.com>
+Depiction: https://1103945342.github.io/Luros/
+Icon: https://1103945342.github.io/Luros/icon.png
+Name: Luros
+Sileodepiction: https://1103945342.github.io/Luros/depiction.json
+
 Package: com.github.wxsmalltabs
 Version: 0.0.1-5
 Architecture: iphoneos-arm64
