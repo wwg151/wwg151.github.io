@@ -6,3 +6,18 @@ Codename: wwg151
 Architectures: iphoneos-arm64 iphoneos-arm64e
 Components: main
 Description: 自用插件分享，有问题请卸载！！！
+MD5Sum:
+ 829ead46d34aeb012ea832d69fe36a3a 291199 Packages
+ c8c85ff5f2042b5e5946feb50ca38d39 70427 Packages.gz
+ 059b78b42b9441edfb94d9cb55a0cbb8 58411 Packages.bz2
+ fc070e97919241c468fbb9dffc1cd338 56952 Packages.xz
+SHA1:
+ 0565e3f89a79a4c0d89dcb08f427bca22c7e1b32 291199 Packages
+ d84c74c967bda98288087c8c3887d786c6064ff5 70427 Packages.gz
+ 2f3f81445097fd6968a3b8f5a5f74402096bcdfd 58411 Packages.bz2
+ 70929cc8d3e3b4fe435e511b3e1af1b0b59a0e7e 56952 Packages.xz
+SHA256:
+ 59bcf173a838f1109541ab15dac673c5068e52d7ed8d3fdfcb087c28f36eb4aa 291199 Packages
+ c437702f79127f579d640b49f50e5d91778b2c8ebb19b5cb825539a005ee551d 70427 Packages.gz
+ 5282238c1b9221166304a31e03dfd415ab063a6c6318271b297763d2b5984ef7 58411 Packages.bz2
+ 55fa2cb5d3636739ebb12efbffe5b20e64360be4b2e694f1745766fe07b64571 56952 Packages.xz
