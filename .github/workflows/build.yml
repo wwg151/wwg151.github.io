@@ -5,8 +5,10 @@ on:
     branches: ["main"]
     paths-ignore:
       - "Packages"
+      - "Packages.gz"
       - "Packages.bz2"
       - "Packages.xz"
+      - "Release"
   workflow_dispatch:
 
 permissions:
@@ -21,50 +23,65 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@main
+      - uses: actions/checkout@main
         with:
           fetch-depth: 0
           ref: main
 
-      - name: Ensure dpkg-scanpackages
+      - name: Install dpkg-dev
         run: |
-          if ! command -v dpkg-scanpackages >/dev/null 2>&1; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq dpkg-dev
-          fi
-          dpkg-scanpackages --version | head -1
+          command -v dpkg-scanpackages >/dev/null 2>&1 && exit 0
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq dpkg-dev
 
-      - name: Rebuild packages
+      - name: Build indexes
         run: |
           set -euo pipefail
-          sudo dpkg-scanpackages -m . /dev/null > Packages
+          dpkg-scanpackages -m . /dev/null > Packages
           bash .github/repodock/enrich-index.sh
+          gzip -9c Packages > Packages.gz
           bzip2 -c Packages > Packages.bz2
           xz -c Packages > Packages.xz
-          echo "Index entries: $(grep -c '^Package:' Packages || true)"
 
-      - name: Commit changes
+      - name: Write Release
+        run: |
+          set -euo pipefail
+          {
+            printf 'Origin: 💫💫wwg151✨🌟\n'
+            printf 'Label: 💫💫wwg151✨🌟\n'
+            printf 'Suite: stable\n'
+            printf 'Version: 1.0\n'
+            printf 'Codename: wwg151\n'
+            printf 'Architectures: iphoneos-arm64 iphoneos-arm64e\n'
+            printf 'Components: main\n'
+            printf 'Description: 自用插件分享，有问题请卸载！！！\n'
+            for pair in 'MD5Sum md5sum' 'SHA1 sha1sum' 'SHA256 sha256sum'; do
+              set -- $pair
+              printf '%s:\n' "$1"
+              for file in Packages Packages.gz Packages.bz2 Packages.xz; do
+                printf ' %s %s %s\n' \
+                  "$("$2" "$file" | awk '{print $1}')" \
+                  "$(wc -c < "$file" | tr -d ' ')" \
+                  "$file"
+              done
+            done
+          } > Release
+
+      - name: Commit indexes
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add Packages Packages.bz2 Packages.xz
-
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Packages Packages.gz Packages.bz2 Packages.xz Release
           if git diff --cached --quiet; then
-            echo "unchanged, skipping commit"
-          else
-            git commit -m "Auto-update package index [skip ci]"
-            git push
+            exit 0
           fi
+          git commit -m "Auto-update package index [skip ci]"
+          git push
 
-      - name: Setup Pages
-        uses: actions/configure-pages@main
-
-      - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@main
+      - uses: actions/configure-pages@main
+      - uses: actions/upload-pages-artifact@main
         with:
           path: .
 
@@ -74,7 +91,6 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
