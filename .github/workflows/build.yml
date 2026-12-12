@@ -38,6 +38,13 @@ jobs:
       - name: Build indexes
         run: |
           set -euo pipefail
+          # enrich-index.sh refuses a Release that already carries checksums.
+          # Strip them before the integration, then write them again below,
+          # after every compressor has produced its index.
+          if [ -f Release ]; then
+            sed -E '/^(MD5Sum|SHA[0-9]+):/,$d' Release > Release.metadata
+            mv Release.metadata Release
+          fi
           dpkg-scanpackages -m . /dev/null > Packages
           bash .github/repodock/enrich-index.sh
           gzip -9c Packages > Packages.gz
