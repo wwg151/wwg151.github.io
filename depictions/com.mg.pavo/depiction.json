@@ -22,6 +22,24 @@
       "views" : [
         {
           "class" : "DepictionHeaderView",
+          "title" : "1.5.1"
+        },
+        {
+          "class" : "DepictionMarkdownView",
+          "markdown" : "1.时光一览：改为点击状态栏时间附近打开卡片，保留锁屏时钟入口。  \n2.新闻：新增手动刷新和备用来源；获取失败时保留上次成功加载的新闻。  \n3.电话：修复锁屏来电拒绝按钮，支持16.0+系统。",
+          "repoDockNoteSource" : "1.时光一览：改为点击状态栏时间附近打开卡片，保留锁屏时钟入口。\n2.新闻：新增手动刷新和备用来源；获取失败时保留上次成功加载的新闻。\n3.电话：修复锁屏来电拒绝按钮，支持16.0+系统。",
+          "useSpacing" : true
+        },
+        {
+          "class" : "DepictionSubheaderView",
+          "title" : "更新日期：2026-12-21",
+          "useBoldText" : false
+        },
+        {
+          "class" : "DepictionSeparatorView"
+        },
+        {
+          "class" : "DepictionHeaderView",
           "title" : "1.5.0"
         },
         {
