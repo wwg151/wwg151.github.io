@@ -2127,6 +2127,7 @@ Description: 在「设置 > 广告跳过」中为已安装的 App 单独开启�
 Author: M哥
 Name: 广告跳过
 
+SileoDepiction: https://wwg151.github.io/depictions/com.mg.doubaoime/depiction.json
 Package: com.mg.doubaoime
 Version: 1.0.0
 Architecture: iphoneos-arm64e
@@ -2144,6 +2145,7 @@ Author: M哥
 Icon: https://wwg151.github.io/images/doubaoime.png
 Name: 豆包输入法
 
+SileoDepiction: https://wwg151.github.io/depictions/com.mg.doubaoime/depiction.json
 Package: com.mg.doubaoime
 Version: 1.0.0
 Architecture: iphoneos-arm64
