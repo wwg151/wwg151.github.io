@@ -4700,6 +4700,36 @@ Author: Junhong
 Icon: https://huayuarc.github.io/icon/hongguo.png
 Name: 红果净化
 
+Package: hongguofn
+Version: 2.3.0
+Architecture: iphoneos-arm64e
+Maintainer: Junhong
+Installed-Size: 14672
+Filename: ./debs/hongguofn_2.3.0_iphoneos-arm64e.deb
+Size: 7409048
+MD5sum: b6ed96cb5972b0ff3c257449324f5d3c
+SHA1: ea2bdc6c855f6eb14db5dfaab07053620ec7c605
+SHA256: 973de9f9a2c61972f71c6e2f389d7b49ac62bd475c6ec7481f6c01834c0f3c00
+Section: Tweaks
+Description: 适用于红果短剧与红果漫剧，支持液态玻璃底栏、界面净化、广告控制、播放增强与视频保存。
+Author: Junhong
+Name: 红果净化
+
+Package: hongguofn
+Version: 2.3.0
+Architecture: iphoneos-arm64
+Maintainer: Junhong
+Installed-Size: 14608
+Filename: ./debs/hongguofn_2.3.0_iphoneos-arm64.deb
+Size: 7370312
+MD5sum: c6e3825bd65a25b0e40f9e3dcfd2fe00
+SHA1: 21cfac60bb83a8fc0bd35cc6f2fe67ab1fef919b
+SHA256: 9bd2562bd48d02ec9a4e489a4e08ac5b886c656680070c8cff9180cc6cbda72e
+Section: Tweaks
+Description: 适用于红果短剧与红果漫剧，支持液态玻璃底栏、界面净化、广告控制、播放增强与视频保存。
+Author: Junhong
+Name: 红果净化
+
 Package: hongguofn.roothide
 Version: 2.2.0
 Architecture: iphoneos-arm64e
