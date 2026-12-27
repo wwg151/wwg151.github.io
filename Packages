@@ -5989,14 +5989,14 @@ Package: wiki.qaq.apelin.dev
 Version: 0.4.24
 Architecture: iphoneos-arm64
 Maintainer: OwnGoal Studio <not-gonna-reply@owngoal.dev>
-Installed-Size: 121676
+Installed-Size: 121692
 Depends: firmware (>= 16.0)
 Conflicts: wiki.qaq.apelin
 Filename: ./debs/wiki.qaq.apelin.dev_0.4.24_iphoneos-arm64.deb
-Size: 41956216
-MD5sum: 1f3910f7116110f921b7ef87bc80fb2a
-SHA1: 46236892db4a3947969e770b94227c08a9371290
-SHA256: b2617585e7ba16e3dc743d3ddd9f45da645572993f7a3d8ae98485bcb81eca4d
+Size: 41952576
+MD5sum: 4ebe1653ca74a056e6ffb4f23f032cbb
+SHA1: cce53d3b0ad07fac206affd2b8885e472e67ff8a
+SHA256: 5a8b28357b886a173d221b62ccbf05e8e6250c3f52e928d7491b00252112edc9
 Section: Utilities
 Priority: optional
 Description: An on-device IDE where an agent writes, builds and installs tweaks, for rootless jailbreaks
@@ -6011,14 +6011,14 @@ Package: wiki.qaq.apelin.dev
 Version: 0.4.24
 Architecture: iphoneos-arm64e
 Maintainer: OwnGoal Studio <not-gonna-reply@owngoal.dev>
-Installed-Size: 121676
+Installed-Size: 121692
 Depends: firmware (>= 16.0)
 Conflicts: wiki.qaq.apelin
 Filename: ./debs/wiki.qaq.apelin.dev_0.4.24_iphoneos-arm64e.deb
-Size: 41951848
-MD5sum: 2a789500a4e5002bccf6604b1967f232
-SHA1: 694d2622bb480d60344e4042fa24fcee7b25e37f
-SHA256: b14459e5bc6e7add4d60c244c0a5651faea178d5e133bb9ce9cd7558b1726d00
+Size: 41953892
+MD5sum: 5acf8035db4efed6ea56a7e2d11f1f01
+SHA1: e7aa61267c30af3e443a7caf48cb1ef45abd06c3
+SHA256: c809b39e818637e04d39810861e7d2b8066ac42d391f7a5ba247a8260924b487
 Section: Utilities
 Priority: optional
 Description: An on-device IDE where an agent writes, builds and installs tweaks, for roothide jailbreaks
