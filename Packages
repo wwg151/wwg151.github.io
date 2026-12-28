@@ -6029,6 +6029,50 @@ Icon: https://owngoal-dev.github.io/Apelin/icon.png
 Name: Apelin
 Sileodepiction: https://owngoal-dev.github.io/Apelin/depiction.json
 
+Package: wiki.qaq.apelin.dev
+Version: 0.4.25
+Architecture: iphoneos-arm64
+Maintainer: OwnGoal Studio <not-gonna-reply@owngoal.dev>
+Installed-Size: 122384
+Depends: firmware (>= 16.0)
+Conflicts: wiki.qaq.apelin
+Filename: ./debs/wiki.qaq.apelin.dev_0.4.25_iphoneos-arm64.deb
+Size: 42203832
+MD5sum: f5f0d86ea712679f1d0c386e31361c42
+SHA1: 3e51f010e0da92bc16aa3d127c0589d77ceffd4e
+SHA256: fe080451771103d4e692f67ddc736122c657a3544e4ec8739786582e99c815f8
+Section: Utilities
+Priority: optional
+Description: An on-device IDE where an agent writes, builds and installs tweaks, for rootless jailbreaks
+ Apelin is an on-device IDE for jailbroken iOS: an editor and an agent that edits, builds, packages, installs and debugs tweaks on the device itself.
+Author: OwnGoal Studio <not-gonna-reply@owngoal.dev>
+Depiction: https://owngoal-dev.github.io/Apelin/
+Icon: https://owngoal-dev.github.io/Apelin/icon.png
+Name: Apelin
+Sileodepiction: https://owngoal-dev.github.io/Apelin/depiction.json
+
+Package: wiki.qaq.apelin.dev
+Version: 0.4.25
+Architecture: iphoneos-arm64e
+Maintainer: OwnGoal Studio <not-gonna-reply@owngoal.dev>
+Installed-Size: 122384
+Depends: firmware (>= 16.0)
+Conflicts: wiki.qaq.apelin
+Filename: ./debs/wiki.qaq.apelin.dev_0.4.25_iphoneos-arm64e.deb
+Size: 42208410
+MD5sum: 93c604f86591b2e23b5530db9ef2ec4f
+SHA1: d74ec36f4593a6eb9e721e32f20e9f1872b399df
+SHA256: 307c45c75ab318eb86848cd48bac3013698953ec2732255d39c29c2366299b7f
+Section: Utilities
+Priority: optional
+Description: An on-device IDE where an agent writes, builds and installs tweaks, for roothide jailbreaks
+ Apelin is an on-device IDE for jailbroken iOS: an editor and an agent that edits, builds, packages, installs and debugs tweaks on the device itself.
+Author: OwnGoal Studio <not-gonna-reply@owngoal.dev>
+Depiction: https://owngoal-dev.github.io/Apelin/
+Icon: https://owngoal-dev.github.io/Apelin/icon.png
+Name: Apelin
+Sileodepiction: https://owngoal-dev.github.io/Apelin/depiction.json
+
 Package: wiki.qaq.irisin
 Version: 4.7.5
 Architecture: iphoneos-arm64
