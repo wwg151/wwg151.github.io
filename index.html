@@ -1,1255 +1,1523 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="dark" data-theme-mode="auto">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>wwg151's Repo - iOS 越狱插件源</title>
-    <meta name="description" content="wwg151 的 iOS 越狱 APT 插件源，支持 Sileo / Irisin 一键添加。">
-    <meta name="theme-color" content="#070a12">
-    <meta property="og:title" content="wwg151's Repo">
-    <meta property="og:description" content="iOS 越狱 APT 插件源，一键添加到 Sileo / Irisin。">
-    <meta property="og:type" content="website">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%2359a7ff'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%230b1020'/%3E%3Crect x='3' y='3' width='58' height='58' rx='15' fill='none' stroke='url(%23g)'/%3E%3Ctext x='32' y='43' font-size='31' text-anchor='middle' fill='%237cb8ff' font-family='Arial' font-weight='700'%3EW%3C/text%3E%3C/svg%3E">
-    <script>
-        (function () {
-            let saved = 'dark';
-            try { saved = localStorage.getItem('repo-theme') || 'dark'; } catch (e) {}
-            document.documentElement.setAttribute('data-theme', saved);
-        })();
-    </script>
-    <style>
-        :root[data-theme="dark"] {
-            color-scheme: dark;
-            --bg: #070a12;
-            --bg-elevated: #0d1320;
-            --card: rgba(16, 23, 38, 0.72);
-            --card-strong: rgba(17, 25, 42, 0.92);
-            --card-hover: rgba(22, 32, 53, 0.88);
-            --input: rgba(4, 8, 16, 0.52);
-            --line: rgba(163, 190, 226, 0.13);
-            --line-strong: rgba(122, 169, 255, 0.28);
-            --text: #f4f7fc;
-            --text-secondary: #a6b1c4;
-            --text-muted: #6e7b91;
-            --accent: #6aafff;
-            --accent-bright: #8bc4ff;
-            --accent-soft: rgba(80, 146, 255, 0.12);
-            --violet: #8d73ed;
-            --success: #62daa5;
-            --danger: #ff7d88;
-            --shadow: 0 20px 55px rgba(0, 0, 0, 0.25);
-            --modal: rgba(13, 19, 32, 0.98);
-            --skeleton: rgba(158, 181, 216, 0.09);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>wwg151's Repo - iOS 越狱插件源</title>
+<meta name="description" content="wwg151 的 iOS 越狱 APT 插件源，支持 Sileo / Irisin / Zebra / Installer 一键添加。">
+<meta name="theme-color" content="#060910">
+<meta property="og:title" content="wwg151's Repo">
+<meta property="og:description" content="iOS 越狱 APT 插件源，一键添加到 Sileo / Irisin / Zebra / Installer。">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%2359a7ff'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%230b1020'/%3E%3Crect x='3' y='3' width='58' height='58' rx='15' fill='none' stroke='url(%23g)'/%3E%3Ctext x='32' y='43' font-size='31' text-anchor='middle' fill='%237cb8ff' font-family='Arial' font-weight='700'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<script>
+(function () {
+    let mode = 'auto';
+    try { mode = localStorage.getItem('repo-theme-mode') || 'auto'; } catch (e) {}
+    if (!['auto', 'dark', 'light'].includes(mode)) mode = 'auto';
+    const theme = mode === 'auto' ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : mode;
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-theme-mode', mode);
+})();
+</script>
+<script src="https://fastly.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<style>
+/* ===== 设计令牌 ===== */
+:root {
+    --radius-sm: 10px;
+    --radius: 14px;
+    --radius-lg: 18px;
+    --radius-xl: 22px;
+    --sidebar-w: 248px;
+    --tabbar-h: 62px;
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --mono: "SFMono-Regular", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+    --grad: linear-gradient(135deg, #58a6ff 0%, #7c8cf8 55%, #9b7cf6 100%);
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #060910;
+    --bg-2: #0a0f1a;
+    --card: rgba(15, 22, 38, 0.62);
+    --card-solid: #0f1624;
+    --card-hover: rgba(21, 31, 52, 0.86);
+    --input: rgba(5, 9, 18, 0.55);
+    --line: rgba(150, 180, 240, 0.12);
+    --line-strong: rgba(120, 160, 255, 0.32);
+    --text: #f3f6fc;
+    --text-2: #a7b2c7;
+    --text-3: #6d7a93;
+    --accent: #6aafff;
+    --accent-2: #8bc4ff;
+    --accent-soft: rgba(88, 150, 255, 0.12);
+    --violet: #9a86f5;
+    --success: #5fd6a2;
+    --danger: #ff7d88;
+    --warn: #f5b759;
+    --mark-bg: rgba(250, 204, 100, 0.28);
+    --mark-text: #ffe2a3;
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.32);
+    --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.18);
+    --scrim: rgba(3, 6, 12, 0.66);
+    --skeleton: rgba(160, 185, 225, 0.09);
+    --scroll-thumb: rgba(150, 180, 240, 0.22);
+}
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #edf1f8;
+    --bg-2: #f6f8fd;
+    --card: rgba(255, 255, 255, 0.66);
+    --card-solid: #ffffff;
+    --card-hover: rgba(255, 255, 255, 0.94);
+    --input: rgba(226, 233, 245, 0.55);
+    --line: rgba(40, 70, 120, 0.12);
+    --line-strong: rgba(50, 115, 220, 0.32);
+    --text: #0f1728;
+    --text-2: #52627c;
+    --text-3: #8593a8;
+    --accent: #2275df;
+    --accent-2: #1769d2;
+    --accent-soft: rgba(40, 120, 230, 0.09);
+    --violet: #7657d7;
+    --success: #16865b;
+    --danger: #d94b5a;
+    --warn: #b97a10;
+    --mark-bg: rgba(255, 214, 100, 0.55);
+    --mark-text: #5a3b00;
+    --shadow: 0 18px 50px rgba(50, 75, 115, 0.12);
+    --shadow-sm: 0 6px 18px rgba(50, 75, 115, 0.08);
+    --scrim: rgba(20, 30, 50, 0.45);
+    --skeleton: rgba(60, 90, 140, 0.1);
+    --scroll-thumb: rgba(40, 70, 120, 0.22);
+}
 
-        :root[data-theme="light"] {
-            color-scheme: light;
-            --bg: #edf2f9;
-            --bg-elevated: #f8faff;
-            --card: rgba(255, 255, 255, 0.72);
-            --card-strong: rgba(255, 255, 255, 0.94);
-            --card-hover: rgba(255, 255, 255, 0.98);
-            --input: rgba(222, 231, 243, 0.48);
-            --line: rgba(48, 76, 116, 0.12);
-            --line-strong: rgba(47, 116, 218, 0.25);
-            --text: #111a2a;
-            --text-secondary: #536177;
-            --text-muted: #8290a4;
-            --accent: #2275df;
-            --accent-bright: #1769d2;
-            --accent-soft: rgba(40, 120, 230, 0.09);
-            --violet: #7657d7;
-            --success: #16865b;
-            --danger: #d94b5a;
-            --shadow: 0 20px 55px rgba(55, 79, 115, 0.10);
-            --modal: rgba(249, 251, 255, 0.98);
-            --skeleton: rgba(67, 94, 133, 0.09);
-        }
+/* ===== 基础 ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; overflow: hidden; }
+body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    transition: background .3s ease, color .3s ease;
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 55% 45% at 8% -8%, rgba(56, 120, 240, 0.28), transparent 64%),
+        radial-gradient(ellipse 45% 40% at 96% 0%, rgba(140, 100, 240, 0.24), transparent 66%),
+        radial-gradient(ellipse 50% 35% at 55% 110%, rgba(40, 170, 200, 0.10), transparent 70%);
+}
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme="light"] body::before {
+    background:
+        radial-gradient(ellipse 55% 45% at 8% -8%, rgba(90, 155, 240, 0.28), transparent 64%),
+        radial-gradient(ellipse 45% 40% at 96% 0%, rgba(160, 130, 235, 0.22), transparent 66%);
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+img { display: block; max-width: 100%; }
+mark { background: var(--mark-bg); color: var(--mark-text); border-radius: 3px; padding: 0 2px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.icon { width: 18px; height: 18px; display: block; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon.fill { fill: currentColor; stroke: none; }
+.mono { font-family: var(--mono); }
+[hidden] { display: none !important; }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { min-width: 320px; scroll-behavior: smooth; }
-        body {
-            min-width: 320px;
-            min-height: 100vh;
-            overflow-x: hidden;
-            background: var(--bg);
-            color: var(--text);
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-            -webkit-font-smoothing: antialiased;
-            transition: background .3s ease, color .3s ease;
-        }
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            pointer-events: none;
-            background:
-                radial-gradient(ellipse 80% 42% at 15% -5%, rgba(48, 111, 213, 0.22), transparent 66%),
-                radial-gradient(ellipse 62% 35% at 88% 2%, rgba(117, 72, 199, 0.18), transparent 68%),
-                radial-gradient(ellipse 55% 30% at 50% 75%, rgba(32, 90, 166, 0.07), transparent 72%);
-        }
-        body::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            opacity: .24;
-            background-image:
-                linear-gradient(rgba(142, 171, 213, .045) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(142, 171, 213, .045) 1px, transparent 1px);
-            background-size: 42px 42px;
-            mask-image: linear-gradient(to bottom, #000, transparent 72%);
-            -webkit-mask-image: linear-gradient(to bottom, #000, transparent 72%);
-        }
-        :root[data-theme="light"] body::before {
-            background:
-                radial-gradient(ellipse 80% 42% at 15% -5%, rgba(90, 157, 240, 0.22), transparent 66%),
-                radial-gradient(ellipse 62% 35% at 88% 2%, rgba(155, 125, 225, 0.16), transparent 68%);
-        }
-        button, input, select { font: inherit; }
-        button, a { -webkit-tap-highlight-color: transparent; }
-        button { color: inherit; }
-        a { color: inherit; }
-        button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 3px;
-        }
-        .icon {
-            width: 20px;
-            height: 20px;
-            display: block;
-            flex: 0 0 auto;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.8;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-        .page-shell {
-            width: 100%;
-            max-width: 580px;
-            margin: 0 auto;
-            padding: max(20px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
-        }
-        .nav-row { display: flex; align-items: center; justify-content: space-between; }
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 11px;
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 650;
-            letter-spacing: .02em;
-        }
-        .brand-mark {
-            width: 34px;
-            height: 34px;
-            display: grid;
-            place-items: center;
-            border: 1px solid var(--line-strong);
-            border-radius: 11px;
-            background: linear-gradient(145deg, var(--accent-soft), rgba(139, 92, 246, .08));
-            box-shadow: inset 0 1px rgba(255,255,255,.08);
-            color: var(--accent-bright);
-            font-size: 15px;
-            font-weight: 800;
-        }
-        .theme-toggle {
-            width: 40px;
-            height: 40px;
-            display: grid;
-            place-items: center;
-            border: 1px solid var(--line);
-            border-radius: 13px;
-            background: var(--card);
-            box-shadow: inset 0 1px rgba(255,255,255,.05);
-            cursor: pointer;
-            transition: border-color .2s, transform .2s, background .2s;
-        }
-        .theme-toggle:hover { border-color: var(--line-strong); transform: translateY(-1px); }
-        .theme-toggle .icon { width: 18px; height: 18px; color: var(--text-secondary); }
-        .theme-sun { display: none; }
-        :root[data-theme="light"] .theme-sun { display: block; }
-        :root[data-theme="light"] .theme-moon { display: none; }
+/* ===== 应用壳 ===== */
+.app { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); height: 100vh; height: 100dvh; }
+.main { display: flex; flex-direction: column; min-width: 0; height: 100%; position: relative; }
 
-        .hero { padding: 42px 4px 28px; text-align: center; }
-        .eyebrow {
-            width: fit-content;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            padding: 6px 10px;
-            margin: 0 auto 17px;
-            border: 1px solid var(--line);
-            border-radius: 999px;
-            background: var(--accent-soft);
-            color: var(--accent-bright);
-            font-size: 9px;
-            font-weight: 700;
-            letter-spacing: .17em;
-        }
-        .status-dot {
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: var(--success);
-            box-shadow: 0 0 9px var(--success);
-        }
-        .hero h1 {
-            font-size: clamp(36px, 9.5vw, 48px);
-            line-height: 1.08;
-            letter-spacing: -.045em;
-            font-weight: 780;
-        }
-        .hero h1 span {
-            background: linear-gradient(115deg, var(--accent-bright), #9a7cf1 80%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        .hero-subtitle { margin-top: 12px; color: var(--text); font-size: 17px; font-weight: 600; }
-        .hero-description { margin-top: 7px; color: var(--text-muted); font-size: 12px; line-height: 1.7; }
-        .hero-tags { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
-        .hero-tags span {
-            padding: 5px 10px;
-            border: 1px solid var(--line);
-            border-radius: 7px;
-            color: var(--text-secondary);
-            font-size: 10px;
-            font-weight: 600;
-            letter-spacing: .04em;
-        }
+/* 侧栏 */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px 16px 18px;
+    border-right: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255,255,255,.02), transparent 40%), rgba(8, 12, 22, 0.35);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+:root[data-theme="light"] .sidebar { background: rgba(255,255,255,.4); }
+.brand { display: flex; align-items: center; gap: 12px; padding: 6px 8px 18px; }
+.brand-mark {
+    width: 38px; height: 38px; display: grid; place-items: center;
+    border-radius: 12px;
+    border: 1px solid var(--line-strong);
+    background: linear-gradient(145deg, rgba(88,166,255,.22), rgba(155,124,246,.16));
+    box-shadow: inset 0 1px rgba(255,255,255,.12), 0 8px 24px rgba(70,120,240,.18);
+    color: var(--accent-2);
+    font-weight: 800; font-size: 16px;
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-text strong { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+.brand-text small { color: var(--text-3); font-size: 11px; margin-top: 3px; }
+.nav { display: flex; flex-direction: column; gap: 4px; }
+.nav-label { padding: 14px 12px 6px; color: var(--text-3); font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+.nav-item {
+    position: relative;
+    display: flex; align-items: center; gap: 11px;
+    height: 42px; padding: 0 12px;
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
+    font-size: 13.5px; font-weight: 500;
+    transition: background .18s, color .18s;
+}
+.nav-item:hover { background: rgba(255,255,255,.04); color: var(--text); }
+:root[data-theme="light"] .nav-item:hover { background: rgba(20,40,80,.05); }
+.nav-item.active { background: var(--accent-soft); color: var(--accent-2); font-weight: 600; }
+.nav-item.active::before {
+    content: ""; position: absolute; left: 0; top: 11px; bottom: 11px; width: 3px;
+    border-radius: 3px; background: var(--grad);
+}
+.nav-item .icon { width: 18px; height: 18px; }
+.nav-badge {
+    margin-left: auto; min-width: 22px; height: 20px; padding: 0 7px;
+    display: inline-grid; place-items: center;
+    border-radius: 999px; background: var(--accent-soft); color: var(--accent-2);
+    font-size: 11px; font-weight: 700;
+}
+.nav-badge:empty { display: none; }
+.sidebar-foot { margin-top: auto; display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.repo-status { display: flex; align-items: center; gap: 9px; padding: 0 10px; color: var(--text-3); font-size: 11.5px; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 4px rgba(95,214,162,.15); }
+.status-dot.loading { background: var(--warn); box-shadow: 0 0 0 4px rgba(245,183,89,.15); }
+.status-dot.error { background: var(--danger); box-shadow: 0 0 0 4px rgba(255,125,136,.15); }
+.theme-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 3px; border-radius: var(--radius-sm); background: var(--input); border: 1px solid var(--line); }
+.theme-seg button { height: 30px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; border-radius: 8px; color: var(--text-3); font-size: 11px; font-weight: 600; transition: all .18s; }
+.theme-seg button .icon { width: 14px; height: 14px; }
+.theme-seg button:hover { color: var(--text); }
+.theme-seg button[aria-pressed="true"] { background: var(--card-solid); color: var(--accent-2); box-shadow: var(--shadow-sm); }
+.side-tg { display: flex; align-items: center; gap: 10px; padding: 0 10px; color: var(--text-2); font-size: 12px; font-weight: 600; transition: color .18s; }
+.side-tg:hover { color: var(--accent-2); }
+.side-tg .icon { width: 16px; height: 16px; color: #54b9ed; }
+.side-tg small { margin-left: auto; color: var(--text-3); font-weight: 500; font-size: 11px; }
 
-        .glass-card {
-            border: 1px solid var(--line);
-            border-radius: 20px;
-            background: linear-gradient(145deg, rgba(255,255,255,.025), transparent 45%), var(--card);
-            box-shadow: var(--shadow), inset 0 1px rgba(255,255,255,.045);
-            backdrop-filter: blur(22px) saturate(130%);
-            -webkit-backdrop-filter: blur(22px) saturate(130%);
-        }
-        .source-card { padding: 20px; }
-        .card-heading, .section-heading {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-        .card-heading { margin-bottom: 15px; }
-        .card-title, .section-title {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            font-size: 14px;
-            font-weight: 650;
-        }
-        .card-title .icon, .section-title .icon { width: 17px; height: 17px; color: var(--accent); }
-        .source-field {
-            min-height: 48px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 6px 7px 6px 14px;
-            border: 1px solid var(--line);
-            border-radius: 13px;
-            background: var(--input);
-        }
-        .source-field code {
-            min-width: 0;
-            flex: 1;
-            overflow: hidden;
-            color: var(--accent-bright);
-            font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-            font-size: 12px;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-        .copy-btn {
-            min-width: 68px;
-            min-height: 34px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 7px 10px;
-            border: 1px solid var(--line);
-            border-radius: 9px;
-            background: var(--accent-soft);
-            color: var(--accent-bright);
-            cursor: pointer;
-            font-size: 11px;
-            font-weight: 650;
-            transition: background .2s, border-color .2s;
-        }
-        .copy-btn:hover { border-color: var(--line-strong); background: rgba(80,146,255,.18); }
-        .copy-btn .icon { width: 14px; height: 14px; }
-        .source-actions { display: grid; gap: 10px; margin-top: 13px; }
-        .source-btn {
-            min-height: 49px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            border: 1px solid transparent;
-            border-radius: 13px;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 700;
-            transition: transform .2s, box-shadow .2s, border-color .2s;
-        }
-        .source-btn:hover { transform: translateY(-2px); }
-        .source-btn.primary {
-            background: linear-gradient(105deg, #3188ed, #655edc 72%, #815bdb);
-            box-shadow: 0 9px 24px rgba(66, 105, 221, .24), inset 0 1px rgba(255,255,255,.22);
-            color: #fff;
-        }
-        .source-btn.primary:hover { box-shadow: 0 12px 30px rgba(66,105,221,.34), inset 0 1px rgba(255,255,255,.22); }
-        .source-btn.secondary { border-color: var(--line); background: var(--input); color: var(--text-secondary); }
-        .source-btn.secondary:hover { border-color: var(--line-strong); color: var(--text); }
-        .source-btn .icon { width: 17px; height: 17px; }
+/* 顶栏 */
+.topbar {
+    flex: 0 0 auto;
+    position: relative;
+    z-index: 20;
+    padding: 14px 28px 12px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(8, 12, 22, 0.42);
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+}
+:root[data-theme="light"] .topbar { background: rgba(248, 250, 254, 0.6); }
+.mobile-brand { display: none; }
+.topbar.is-plain { padding-top: 10px; padding-bottom: 10px; }
+.toolbar { display: flex; align-items: center; gap: 12px; }
+.toolbar-group { display: flex; align-items: center; gap: 8px; }
+.search-wrap { position: relative; flex: 1 1 auto; min-width: 200px; }
+.search-wrap > .icon { position: absolute; left: 13px; top: 50%; width: 16px; height: 16px; color: var(--text-3); transform: translateY(-50%); pointer-events: none; }
+.search-input {
+    width: 100%; height: 40px; padding: 0 48px 0 38px;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--input); color: var(--text); font-size: 13px; outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+.search-input::placeholder { color: var(--text-3); }
+.search-input:focus { border-color: var(--line-strong); box-shadow: 0 0 0 3px var(--accent-soft); }
+.kbd { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--text-3); font-family: var(--mono); font-size: 10px; pointer-events: none; }
+.history {
+    position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30;
+    padding: 8px; border: 1px solid var(--line-strong); border-radius: var(--radius);
+    background: var(--card-solid); box-shadow: var(--shadow);
+}
+.history-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 8px; color: var(--text-3); font-size: 11px; font-weight: 600; }
+.history-head button { color: var(--text-3); font-size: 11px; }
+.history-head button:hover { color: var(--danger); }
+.history-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.history-list button { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--input); color: var(--text-2); font-size: 12px; }
+.history-list button:hover { border-color: var(--line-strong); color: var(--accent-2); }
+.select-wrap { position: relative; }
+.select-wrap .icon { position: absolute; right: 10px; top: 50%; width: 13px; height: 13px; color: var(--text-3); transform: translateY(-50%); pointer-events: none; }
+.select {
+    height: 36px; padding: 0 30px 0 12px;
+    border: 1px solid var(--line); border-radius: var(--radius-sm);
+    background: var(--input); color: var(--text-2); font-size: 12px; font-weight: 600;
+    appearance: none; -webkit-appearance: none; outline: none; cursor: pointer;
+    transition: border-color .2s;
+}
+.select:hover, .select:focus { border-color: var(--line-strong); }
+.select option { background: var(--card-solid); color: var(--text); }
+.seg { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--input); }
+.seg button { width: 32px; height: 28px; display: grid; place-items: center; border-radius: 8px; color: var(--text-3); transition: all .18s; }
+.seg button .icon { width: 15px; height: 15px; }
+.seg button:hover { color: var(--text); }
+.seg button[aria-pressed="true"] { background: var(--card-solid); color: var(--accent-2); box-shadow: var(--shadow-sm); }
+.filters { display: flex; align-items: center; gap: 8px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.filters::-webkit-scrollbar { display: none; }
+.filters .select { white-space: nowrap; height: 32px; font-size: 11.5px; }
+.filter-clear { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 10px; border-radius: var(--radius-sm); color: var(--text-3); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.filter-clear:hover { color: var(--danger); }
+.filter-clear .icon { width: 13px; height: 13px; }
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; z-index: 21; pointer-events: none; }
+.progress span { display: block; height: 100%; width: 0; background: var(--grad); transition: width .1s linear; }
 
-        .packages-section { margin-top: 27px; }
-        .section-heading { margin: 0 3px 13px; }
-        .count-badge {
-            padding: 5px 9px;
-            border: 1px solid var(--line);
-            border-radius: 999px;
-            background: var(--accent-soft);
-            color: var(--text-muted);
-            font-size: 10px;
-            white-space: nowrap;
-        }
-        .controls-card { padding: 12px; border-radius: 17px; }
-        .search-wrap { position: relative; }
-        .search-wrap > .icon {
-            position: absolute;
-            left: 13px;
-            top: 50%;
-            width: 17px;
-            height: 17px;
-            color: var(--text-muted);
-            transform: translateY(-50%);
-            pointer-events: none;
-        }
-        .search-box {
-            width: 100%;
-            height: 43px;
-            padding: 0 14px 0 40px;
-            border: 1px solid var(--line);
-            border-radius: 11px;
-            outline: none;
-            background: var(--input);
-            color: var(--text);
-            font-size: 13px;
-            transition: border-color .2s, box-shadow .2s;
-        }
-        .search-box::placeholder { color: var(--text-muted); }
-        .search-box:focus { border-color: var(--line-strong); box-shadow: 0 0 0 3px var(--accent-soft); }
-        .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
-        .select-wrap { position: relative; min-width: 0; }
-        .select-wrap .icon {
-            position: absolute;
-            right: 10px;
-            top: 50%;
-            width: 13px;
-            height: 13px;
-            color: var(--text-muted);
-            transform: translateY(-50%);
-            pointer-events: none;
-        }
-        .filter-select {
-            width: 100%;
-            height: 37px;
-            padding: 0 29px 0 11px;
-            border: 1px solid var(--line);
-            border-radius: 9px;
-            outline: none;
-            appearance: none;
-            -webkit-appearance: none;
-            background: var(--input);
-            color: var(--text-secondary);
-            font-size: 11px;
-            cursor: pointer;
-        }
-        .filter-select option { background: var(--bg-elevated); color: var(--text); }
-        .sort-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4px;
-            margin-top: 9px;
-            padding: 4px;
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            background: var(--input);
-        }
-        .sort-btn {
-            min-height: 30px;
-            border: 0;
-            border-radius: 7px;
-            background: transparent;
-            color: var(--text-muted);
-            cursor: pointer;
-            font-size: 11px;
-            transition: color .2s, background .2s;
-        }
-        .sort-btn.active {
-            background: var(--accent-soft);
-            box-shadow: inset 0 0 0 1px var(--line-strong);
-            color: var(--accent-bright);
-            font-weight: 650;
-        }
+/* 内容滚动区 */
+.content { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth; position: relative; }
+.content::-webkit-scrollbar { width: 10px; }
+.content::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+.content::-webkit-scrollbar-thumb:hover { background: rgba(150,180,240,.4); background-clip: padding-box; border: 3px solid transparent; }
+.content-inner { max-width: 1200px; margin: 0 auto; padding: 28px 28px 48px; }
+.to-top {
+    position: absolute; right: 26px; bottom: 26px; z-index: 15;
+    width: 42px; height: 42px; display: grid; place-items: center;
+    border: 1px solid var(--line-strong); border-radius: 50%;
+    background: var(--card-solid); color: var(--accent-2); box-shadow: var(--shadow);
+    opacity: 0; pointer-events: none; transform: translateY(8px);
+    transition: opacity .2s, transform .2s;
+}
+.to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.to-top:hover { background: var(--accent-soft); }
 
-        .pkg-list { display: grid; gap: 11px; margin-top: 12px; }
-        .pkg-card {
-            position: relative;
-            display: grid;
-            grid-template-columns: auto minmax(0, 1fr) auto;
-            align-items: center;
-            gap: 13px;
-            min-height: 112px;
-            padding: 16px;
-            border: 1px solid var(--line);
-            border-radius: 17px;
-            background: linear-gradient(135deg, rgba(255,255,255,.025), transparent 50%), var(--card);
-            box-shadow: 0 10px 28px rgba(0,0,0,.10), inset 0 1px rgba(255,255,255,.035);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            transition: transform .2s, border-color .2s, background .2s;
-        }
-        .pkg-card:hover { transform: translateY(-2px); border-color: var(--line-strong); background: var(--card-hover); }
-        .pkg-icon {
-            position: relative;
-            width: 48px;
-            height: 48px;
-            display: grid;
-            place-items: center;
-            overflow: hidden;
-            flex: 0 0 auto;
-            border: 1px solid var(--line-strong);
-            border-radius: 14px;
-            background: linear-gradient(145deg, rgba(73,145,247,.18), rgba(128,88,218,.12));
-            color: var(--accent-bright);
-            box-shadow: inset 0 1px rgba(255,255,255,.08);
-        }
-        .pkg-icon .icon { width: 23px; height: 23px; }
-        .pkg-icon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-        .pkg-icon.large { width: 64px; height: 64px; border-radius: 18px; }
-        .pkg-icon.large .icon { width: 30px; height: 30px; }
-        .pkg-info {
-            min-width: 0;
-            display: block;
-            border: 0;
-            background: transparent;
-            text-align: left;
-            cursor: pointer;
-        }
-        .pkg-name {
-            overflow: hidden;
-            color: var(--text);
-            font-size: 14px;
-            font-weight: 700;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-        .pkg-desc {
-            display: -webkit-box;
-            overflow: hidden;
-            margin-top: 5px;
-            color: var(--text-secondary);
-            font-size: 11px;
-            line-height: 1.5;
-            -webkit-box-orient: vertical;
-            -webkit-line-clamp: 2;
-        }
-        .pkg-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px 9px;
-            margin-top: 7px;
-            color: var(--text-muted);
-            font-family: "SFMono-Regular", Consolas, monospace;
-            font-size: 9px;
-            line-height: 1.4;
-        }
-        .pkg-download-btn {
-            min-width: 58px;
-            min-height: 35px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            padding: 7px 9px;
-            border: 1px solid var(--line-strong);
-            border-radius: 10px;
-            background: var(--accent-soft);
-            color: var(--accent-bright);
-            cursor: pointer;
-            font-size: 10px;
-            font-weight: 700;
-            white-space: nowrap;
-            transition: background .2s, transform .2s;
-        }
-        .pkg-download-btn:hover { background: rgba(80,146,255,.19); transform: translateY(-1px); }
-        .pkg-download-btn .icon { width: 13px; height: 13px; }
-        .empty-state { padding: 40px 20px; border: 1px dashed var(--line); border-radius: 17px; color: var(--text-muted); text-align: center; font-size: 13px; }
-        .skeleton-card { pointer-events: none; }
-        .skeleton { border-radius: 7px; background: var(--skeleton); animation: pulse 1.5s ease-in-out infinite; }
-        .skeleton-icon { width: 48px; height: 48px; border-radius: 14px; }
-        .skeleton-title { width: 42%; height: 13px; }
-        .skeleton-line { width: 76%; height: 9px; margin-top: 10px; }
-        .skeleton-line.short { width: 56%; margin-top: 8px; }
-        .skeleton-button { width: 58px; height: 35px; border-radius: 10px; }
-        @keyframes pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+/* 底部 Tab（移动端） */
+.tabbar { display: none; }
 
-        .telegram-card {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            margin-top: 18px;
-            padding: 16px 17px;
-            text-decoration: none;
-            transition: transform .2s, border-color .2s;
-        }
-        .telegram-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
-        .telegram-icon {
-            width: 40px;
-            height: 40px;
-            display: grid;
-            place-items: center;
-            flex: 0 0 auto;
-            border-radius: 12px;
-            background: rgba(45, 156, 219, .12);
-            color: #54b9ed;
-        }
-        .telegram-copy { min-width: 0; flex: 1; }
-        .telegram-copy small { display: block; margin-bottom: 4px; color: var(--text-muted); font-size: 10px; }
-        .telegram-copy strong { display: block; overflow: hidden; font-size: 12px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
-        .telegram-arrow { color: var(--text-muted); }
-        .telegram-arrow .icon { width: 17px; height: 17px; }
-        .footer { padding: 26px 0 4px; color: var(--text-muted); text-align: center; font-size: 10px; letter-spacing: .02em; }
+/* ===== 通用组件 ===== */
+.glass {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(145deg, rgba(255,255,255,.03), transparent 45%), var(--card);
+    box-shadow: var(--shadow), inset 0 1px rgba(255,255,255,.05);
+    backdrop-filter: blur(20px) saturate(130%);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+}
+.section { margin-top: 30px; }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; padding: 0 2px; }
+.section-title { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+.section-title .icon { width: 17px; height: 17px; color: var(--accent); }
+.section-more { display: inline-flex; align-items: center; gap: 4px; color: var(--text-3); font-size: 12px; font-weight: 600; }
+.section-more:hover { color: var(--accent-2); }
+.section-more .icon { width: 14px; height: 14px; }
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 42px; padding: 0 18px;
+    border-radius: var(--radius); border: 1px solid var(--line);
+    background: var(--input); color: var(--text-2);
+    font-size: 13px; font-weight: 600; white-space: nowrap;
+    transition: transform .18s, box-shadow .18s, border-color .18s, background .18s, color .18s;
+}
+.btn:hover { border-color: var(--line-strong); color: var(--text); transform: translateY(-1px); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn .icon { width: 16px; height: 16px; }
+.btn-primary { border-color: transparent; background: var(--grad); color: #fff; box-shadow: 0 10px 26px rgba(70,120,240,.3), inset 0 1px rgba(255,255,255,.25); }
+.btn-primary:hover { color: #fff; box-shadow: 0 14px 32px rgba(70,120,240,.4), inset 0 1px rgba(255,255,255,.25); }
+.btn-soft { border-color: var(--line-strong); background: var(--accent-soft); color: var(--accent-2); }
+.btn-soft:hover { color: var(--accent-2); background: rgba(88,150,255,.2); }
+.btn-sm { height: 34px; padding: 0 13px; font-size: 12px; border-radius: var(--radius-sm); }
+.btn-sm .icon { width: 14px; height: 14px; }
+.btn-block { width: 100%; }
+.icon-btn { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--input); color: var(--text-3); transition: all .18s; }
+.icon-btn:hover { border-color: var(--line-strong); color: var(--text); }
+.icon-btn .icon { width: 16px; height: 16px; }
+.icon-btn.is-fav { border-color: rgba(245,183,89,.5); background: rgba(245,183,89,.14); color: var(--warn); }
+.tag { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-2); font-size: 10.5px; font-weight: 600; }
+.tag.violet { background: rgba(154,134,245,.14); color: var(--violet); }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text-2); font-size: 11px; font-weight: 600; }
+.chip .icon { width: 12px; height: 12px; color: var(--success); }
+.empty { padding: 56px 24px; border: 1px dashed var(--line-strong); border-radius: var(--radius-lg); text-align: center; color: var(--text-3); }
+.empty .icon { width: 34px; height: 34px; margin: 0 auto 12px; color: var(--text-3); opacity: .7; }
+.empty strong { display: block; margin-bottom: 6px; color: var(--text-2); font-size: 14px; }
+.empty .btn { margin-top: 16px; }
 
-        .toast {
-            position: fixed;
-            left: 50%;
-            bottom: max(28px, env(safe-area-inset-bottom));
-            z-index: 1200;
-            max-width: calc(100vw - 40px);
-            padding: 11px 18px;
-            border: 1px solid var(--line-strong);
-            border-radius: 12px;
-            background: var(--modal);
-            box-shadow: var(--shadow);
-            color: var(--text);
-            font-size: 12px;
-            opacity: 0;
-            pointer-events: none;
-            transform: translate(-50%, 20px);
-            transition: opacity .25s, transform .25s;
-            white-space: nowrap;
-        }
-        .toast.show { opacity: 1; transform: translate(-50%, 0); }
-        .modal-open { overflow: hidden; }
-        .modal-mask {
-            position: fixed;
-            inset: 0;
-            z-index: 1000;
-            display: none;
-            align-items: flex-end;
-            justify-content: center;
-            padding: 20px;
-            background: rgba(2, 5, 11, .72);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-        }
-        .modal-mask.show { display: flex; animation: fadeIn .2s ease; }
-        .modal {
-            width: 100%;
-            max-width: 470px;
-            max-height: 86vh;
-            overflow-y: auto;
-            padding: 21px;
-            border: 1px solid var(--line-strong);
-            border-radius: 23px;
-            background: var(--modal);
-            box-shadow: 0 30px 90px rgba(0,0,0,.45), inset 0 1px rgba(255,255,255,.06);
-            animation: slideUp .25s ease;
-        }
-        .modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
-        .modal-kicker { display: block; margin-bottom: 5px; color: var(--accent); font-size: 9px; font-weight: 700; letter-spacing: .16em; }
-        .modal-title { color: var(--text); font-size: 17px; line-height: 1.4; font-weight: 700; word-break: break-word; }
-        .modal-x {
-            width: 34px;
-            height: 34px;
-            display: grid;
-            place-items: center;
-            flex: 0 0 auto;
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            background: var(--input);
-            color: var(--text-muted);
-            cursor: pointer;
-        }
-        .modal-x .icon { width: 16px; height: 16px; }
-        .detail-hero { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
-        .detail-hero .modal-header { flex: 1; margin: 0; }
-        .detail-section { padding: 13px 0; border-top: 1px solid var(--line); }
-        .detail-label { margin-bottom: 6px; color: var(--text-muted); font-size: 10px; font-weight: 600; letter-spacing: .04em; }
-        .detail-value { color: var(--text-secondary); font-size: 12px; line-height: 1.7; word-break: break-word; }
-        .detail-value.mono { font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; }
-        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
-        .dep-link { padding: 0; border: 0; background: none; color: var(--accent-bright); cursor: pointer; font: inherit; text-decoration: underline; text-underline-offset: 2px; }
-        .screenshots { display: flex; gap: 9px; overflow-x: auto; padding: 2px 0 8px; scroll-snap-type: x mandatory; }
-        .screenshots img { width: 126px; height: 214px; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 13px; object-fit: cover; scroll-snap-align: start; }
-        .version-list { display: grid; gap: 8px; margin-top: 8px; }
-        .version-item {
-            width: 100%;
-            min-height: 58px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 12px 14px;
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            background: var(--accent-soft);
-            color: var(--text);
-            text-align: left;
-            cursor: pointer;
-            transition: border-color .2s, background .2s;
-        }
-        .version-item:hover { border-color: var(--line-strong); background: rgba(80,146,255,.16); }
-        .version-num { font-size: 12px; font-weight: 650; }
-        .version-arch { margin-top: 4px; color: var(--text-muted); font-size: 10px; }
-        .version-download-icon { color: var(--accent-bright); }
-        .version-download-icon .icon { width: 17px; height: 17px; }
-        .modal-bottom-actions { display: grid; gap: 8px; margin-top: 16px; }
-        .modal-action {
-            min-height: 43px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            border: 1px solid var(--line);
-            border-radius: 11px;
-            background: var(--input);
-            color: var(--text-secondary);
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: 650;
-        }
-        .modal-action.accent { border-color: var(--line-strong); background: var(--accent-soft); color: var(--accent-bright); }
-        .modal-action .icon { width: 15px; height: 15px; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+/* ===== 概览 ===== */
+.hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
+.hero-text { padding: 14px 6px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--accent-soft); color: var(--accent-2); font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+.hero h1 { margin-top: 18px; font-size: clamp(34px, 4.2vw, 46px); line-height: 1.06; letter-spacing: -.04em; font-weight: 800; }
+.hero h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-sub { margin-top: 14px; color: var(--text-2); font-size: 15px; line-height: 1.65; max-width: 460px; }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.stat-label { display: flex; align-items: center; gap: 6px; color: var(--text-3); font-size: 11px; font-weight: 600; }
+.stat-label .icon { width: 13px; height: 13px; }
+.stat-value { font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.stat-value small { margin-left: 4px; color: var(--text-3); font-size: 11px; font-weight: 600; }
+.source-card { display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 22px; padding: 24px; }
+.source-field { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 6px 7px 6px 15px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--input); }
+.source-field code { flex: 1; min-width: 0; overflow: hidden; color: var(--accent-2); font-family: var(--mono); font-size: 12.5px; text-overflow: ellipsis; white-space: nowrap; }
+.source-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
+.source-actions .btn { height: 44px; }
+.qr-panel { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 16px 12px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card-solid); }
+.qr-panel svg { width: 128px; height: 128px; border-radius: 8px; background: #fff; padding: 6px; }
+.qr-panel small { color: var(--text-3); font-size: 10.5px; font-weight: 600; }
+.qr-missing { width: 128px; height: 128px; display: grid; place-items: center; padding: 10px; border-radius: 8px; background: var(--input); color: var(--text-3); font-size: 11px; text-align: center; }
+.h-scroll { display: grid; grid-auto-flow: column; grid-auto-columns: 196px; gap: 12px; overflow-x: auto; padding: 4px 2px 10px; scroll-snap-type: x proximity; }
+.h-scroll::-webkit-scrollbar { height: 8px; }
+.h-scroll::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+.recent-card { scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); cursor: pointer; text-align: left; transition: transform .2s, border-color .2s, background .2s; }
+.recent-card:hover { transform: translateY(-3px); border-color: var(--line-strong); background: var(--card-hover); }
+.recent-card .pkg-icon { width: 44px; height: 44px; }
+.recent-name { overflow: hidden; font-size: 13.5px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.recent-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--text-3); font-size: 11px; }
+.recent-meta .mono { color: var(--accent-2); }
+.popular-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.popular-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); cursor: pointer; text-align: left; transition: border-color .2s, background .2s; }
+.popular-item:hover { border-color: var(--line-strong); background: var(--card-hover); }
+.rank { width: 22px; color: var(--text-3); font-family: var(--mono); font-size: 12px; font-weight: 700; text-align: center; }
+.rank.top { color: var(--warn); }
+.popular-item .pkg-icon { width: 36px; height: 36px; border-radius: 10px; }
+.popular-item .pkg-icon .icon { width: 18px; height: 18px; }
+.popular-info { flex: 1; min-width: 0; }
+.popular-info strong { display: block; overflow: hidden; font-size: 13px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.popular-info small { color: var(--text-3); font-size: 11px; }
+.popular-dl { display: inline-flex; align-items: center; gap: 4px; color: var(--accent-2); font-family: var(--mono); font-size: 11px; font-weight: 600; }
+.popular-dl .icon { width: 12px; height: 12px; }
+.telegram-card { display: flex; align-items: center; gap: 14px; padding: 18px 20px; transition: transform .2s, border-color .2s; }
+.telegram-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+.telegram-icon { width: 44px; height: 44px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 13px; background: rgba(45,156,219,.14); color: #54b9ed; }
+.telegram-icon .icon { width: 20px; height: 20px; }
+.telegram-copy { flex: 1; min-width: 0; }
+.telegram-copy small { display: block; margin-bottom: 3px; color: var(--text-3); font-size: 11px; }
+.telegram-copy strong { display: block; font-size: 14px; font-weight: 650; }
+.telegram-card .arrow { color: var(--text-3); }
+.telegram-card .arrow .icon { width: 18px; height: 18px; }
 
-        @media (min-width: 700px) {
-            .page-shell { max-width: 620px; padding-top: 28px; padding-bottom: 40px; }
-            .hero { padding-top: 54px; padding-bottom: 34px; }
-            .source-card { padding: 23px; }
-            .source-actions { grid-template-columns: 1.25fr 1fr; }
-            .pkg-card { padding: 18px; }
-            .modal-mask { align-items: center; }
-        }
-        @media (max-width: 390px) {
-            .page-shell { padding-left: 15px; padding-right: 15px; }
-            .hero { padding-top: 34px; }
-            .source-card { padding: 16px; }
-            .pkg-card { gap: 10px; padding: 13px; }
-            .pkg-icon { width: 43px; height: 43px; border-radius: 12px; }
-            .pkg-download-btn { min-width: 50px; padding: 7px; }
-            .pkg-download-btn .icon { display: none; }
-            .source-field code { font-size: 11px; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-        }
-    </style>
+/* ===== 插件列表 ===== */
+.list-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.list-head h2 { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+.list-head h2 small { margin-left: 8px; color: var(--text-3); font-size: 12px; font-weight: 500; }
+.pkg-list { display: grid; gap: 12px; }
+.pkg-list.mode-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.pkg-list.mode-list { grid-template-columns: 1fr; }
+.pkg-list.mode-compact { grid-template-columns: 1fr; gap: 6px; }
+.pkg-card {
+    position: relative;
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--line); border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, rgba(255,255,255,.025), transparent 50%), var(--card);
+    box-shadow: var(--shadow-sm), inset 0 1px rgba(255,255,255,.04);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    transition: transform .2s, border-color .2s, background .2s;
+    animation: cardIn .35s ease both;
+}
+.pkg-card:hover { transform: translateY(-2px); border-color: var(--line-strong); background: var(--card-hover); }
+@keyframes cardIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.pkg-icon { position: relative; width: 52px; height: 52px; display: grid; place-items: center; flex: 0 0 auto; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 14px; background: linear-gradient(145deg, rgba(88,166,255,.2), rgba(155,124,246,.14)); color: var(--accent-2); box-shadow: inset 0 1px rgba(255,255,255,.1); }
+.pkg-icon .icon { width: 24px; height: 24px; }
+.pkg-icon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pkg-icon.large { width: 72px; height: 72px; border-radius: 20px; }
+.pkg-icon.large .icon { width: 32px; height: 32px; }
+.pkg-body { flex: 1; min-width: 0; }
+.pkg-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.pkg-name { overflow: hidden; padding: 0; font-size: 14.5px; font-weight: 700; text-align: left; text-overflow: ellipsis; white-space: nowrap; transition: color .18s; }
+.pkg-name:hover { color: var(--accent-2); }
+.pkg-ver { flex: 0 0 auto; padding: 2px 7px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-2); font-family: var(--mono); font-size: 10.5px; font-weight: 600; }
+.pkg-date { flex: 0 0 auto; color: var(--text-3); font-size: 11px; }
+.pkg-desc { display: -webkit-box; overflow: hidden; margin-top: 5px; color: var(--text-2); font-size: 12px; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.pkg-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; margin-top: 8px; color: var(--text-3); font-family: var(--mono); font-size: 10.5px; }
+.pkg-meta .tag { font-family: var(--font); }
+.pkg-meta .dl { display: inline-flex; align-items: center; gap: 3px; }
+.pkg-meta .dl .icon { width: 11px; height: 11px; }
+.pkg-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.mode-compact .pkg-card { padding: 10px 14px; border-radius: var(--radius); }
+.mode-compact .pkg-icon { width: 38px; height: 38px; border-radius: 10px; }
+.mode-compact .pkg-icon .icon { width: 18px; height: 18px; }
+.mode-compact .pkg-desc, .mode-compact .pkg-date { display: none; }
+.mode-compact .pkg-meta { margin-top: 4px; }
+.mode-compact .pkg-actions .btn span { display: none; }
+.mode-compact .pkg-actions .btn { width: 34px; padding: 0; }
+.load-more { grid-column: 1 / -1; justify-self: center; margin-top: 6px; }
+.skeleton { border-radius: 8px; background: var(--skeleton); animation: pulse 1.5s ease-in-out infinite; }
+.skeleton-icon { width: 52px; height: 52px; border-radius: 14px; }
+.skeleton-title { width: 38%; height: 13px; }
+.skeleton-line { width: 70%; height: 10px; margin-top: 10px; }
+.skeleton-short { width: 48%; height: 9px; margin-top: 8px; }
+.skeleton-btn { width: 80px; height: 34px; border-radius: 10px; }
+@keyframes pulse { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+
+/* ===== 详情抽屉 ===== */
+.scrim { position: fixed; inset: 0; z-index: 900; background: var(--scrim); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.scrim.show { opacity: 1; pointer-events: auto; }
+.drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 1000;
+    width: min(520px, 100%);
+    display: flex; flex-direction: column;
+    border-left: 1px solid var(--line-strong);
+    background: var(--bg-2);
+    box-shadow: -30px 0 80px rgba(0,0,0,.4);
+    transform: translateX(102%);
+    transition: transform .32s cubic-bezier(.22,.8,.28,1);
+}
+.drawer.show { transform: translateX(0); }
+.drawer-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 12px; border-bottom: 1px solid var(--line); }
+.drawer-kicker { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+.drawer-body { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; padding: 22px 22px 30px; }
+.drawer-body::-webkit-scrollbar { width: 8px; }
+.drawer-body::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
+.detail-hero { display: flex; align-items: center; gap: 16px; }
+.detail-hero h2 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; word-break: break-word; }
+.detail-hero .pkg-id { margin-top: 4px; color: var(--text-3); font-family: var(--mono); font-size: 11px; word-break: break-all; }
+.detail-desc { margin-top: 16px; color: var(--text-2); font-size: 13px; line-height: 1.7; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.detail-cell { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); }
+.detail-cell small { display: block; margin-bottom: 4px; color: var(--text-3); font-size: 10.5px; font-weight: 600; }
+.detail-cell span { font-size: 12.5px; word-break: break-word; }
+.detail-section { margin-top: 22px; }
+.detail-section h3 { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; color: var(--text-3); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.detail-section h3 .icon { width: 14px; height: 14px; }
+.dep-list { display: flex; flex-wrap: wrap; gap: 7px; }
+.dep-list .chip { cursor: pointer; }
+.dep-list .chip.link { border-color: var(--line-strong); color: var(--accent-2); }
+.dep-list .chip.link:hover { background: var(--accent-soft); }
+.ver-list { display: grid; gap: 8px; }
+.ver-item { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.ver-item.latest { border-color: var(--line-strong); background: var(--accent-soft); }
+.ver-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ver-info strong { font-size: 13px; font-weight: 700; }
+.ver-info .latest-badge { margin-left: 6px; padding: 1px 6px; border-radius: 5px; background: var(--grad); color: #fff; font-size: 9.5px; font-weight: 700; vertical-align: middle; }
+.ver-info small { display: block; margin-top: 3px; color: var(--text-3); font-family: var(--mono); font-size: 10.5px; }
+.ver-actions { display: flex; align-items: center; gap: 6px; }
+.ver-actions .icon-btn { width: 32px; height: 32px; }
+.ver-actions .icon-btn[aria-pressed="true"] { border-color: var(--line-strong); color: var(--accent-2); background: var(--accent-soft); }
+.ver-qr { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line-strong); }
+.ver-qr svg { width: 110px; height: 110px; border-radius: 8px; background: #fff; padding: 5px; }
+.ver-qr small { flex: 1; color: var(--text-3); font-size: 11.5px; line-height: 1.6; word-break: break-all; }
+.shots { display: flex; gap: 9px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
+.shots img { width: 124px; height: 212px; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 12px; object-fit: cover; scroll-snap-align: start; cursor: zoom-in; }
+.drawer-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 24px; }
+.lightbox { position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: 24px; background: rgba(0,0,0,.86); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.lightbox.show { opacity: 1; pointer-events: auto; }
+.lightbox img { max-width: 100%; max-height: 100%; border-radius: 14px; box-shadow: 0 30px 90px rgba(0,0,0,.6); }
+.lightbox button { position: absolute; top: 18px; right: 18px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.1); color: #fff; }
+.lightbox button:hover { background: rgba(255,255,255,.2); }
+
+/* ===== 更新日志 / 关于 ===== */
+.timeline { position: relative; display: grid; gap: 14px; padding-left: 22px; }
+.timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(180deg, var(--line-strong), transparent); }
+.log-item { position: relative; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); }
+.log-item::before { content: ""; position: absolute; left: -20px; top: 22px; width: 10px; height: 10px; border-radius: 50%; background: var(--grad); box-shadow: 0 0 0 4px var(--accent-soft); }
+.log-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.log-head strong { font-size: 15px; font-weight: 700; }
+.log-head time { color: var(--text-3); font-family: var(--mono); font-size: 11px; }
+.log-item ul { padding-left: 18px; color: var(--text-2); font-size: 13px; line-height: 1.75; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.about-card { padding: 24px; }
+.about-card h2 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.about-card p { margin-top: 12px; color: var(--text-2); font-size: 13.5px; line-height: 1.75; }
+.steps { display: grid; gap: 10px; margin-top: 18px; }
+.step { display: flex; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--input); }
+.step-num { width: 26px; height: 26px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 8px; background: var(--grad); color: #fff; font-size: 12px; font-weight: 700; }
+.step div strong { display: block; font-size: 13px; font-weight: 650; }
+.step div span { display: block; margin-top: 2px; color: var(--text-3); font-size: 12px; line-height: 1.6; }
+.disclaimer { margin-top: 18px; padding: 12px 14px; border-left: 3px solid var(--warn); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: rgba(245,183,89,.08); color: var(--text-2); font-size: 12px; line-height: 1.7; }
+.side-card { padding: 20px; }
+.side-card h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 14px; font-weight: 700; }
+.side-card h3 .icon { width: 16px; height: 16px; color: var(--accent); }
+.kv { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+.kv:last-child { border-bottom: 0; }
+.kv span { color: var(--text-3); }
+.kv strong { font-weight: 600; text-align: right; word-break: break-all; }
+
+/* Toast */
+.toast { position: fixed; left: 50%; bottom: 28px; z-index: 1300; max-width: calc(100vw - 40px); padding: 11px 18px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--card-solid); box-shadow: var(--shadow); font-size: 12.5px; opacity: 0; pointer-events: none; transform: translate(-50%, 16px); transition: opacity .25s, transform .25s; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ===== 响应式 ===== */
+@media (max-width: 1100px) {
+    .hero { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(4, 1fr); }
+    .about-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 1023px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .mobile-brand { display: flex; padding: 0 0 10px; }
+    .topbar { padding: max(12px, env(safe-area-inset-top)) 16px 12px; }
+    .topbar:not(.is-plain) { padding-top: max(10px, env(safe-area-inset-top)); }
+    .content-inner { padding: 18px 16px calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 30px); }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .source-card { grid-template-columns: 1fr; padding: 18px; }
+    .qr-panel { flex-direction: row; justify-content: center; gap: 14px; text-align: left; }
+    .qr-panel svg, .qr-missing { width: 104px; height: 104px; }
+    .popular-list { grid-template-columns: 1fr; }
+    .pkg-list.mode-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 32px; }
+    .hero-text { padding: 6px 2px 0; }
+    .toolbar { flex-wrap: wrap; gap: 8px; }
+    .toolbar-group { width: 100%; justify-content: space-between; }
+    .search-wrap { flex-basis: 100%; }
+    .kbd { display: none; }
+    .to-top { right: 16px; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 14px); }
+    .drawer { top: auto; left: 0; width: 100%; max-height: 90vh; border-left: 0; border-top: 1px solid var(--line-strong); border-radius: 22px 22px 0 0; transform: translateY(102%); }
+    .drawer.show { transform: translateY(0); }
+    .drawer::before { content: ""; position: absolute; top: 8px; left: 50%; width: 38px; height: 4px; border-radius: 4px; background: var(--line-strong); transform: translateX(-50%); }
+    .drawer-head { padding-top: 20px; }
+    .drawer-body { padding: 18px 18px calc(24px + env(safe-area-inset-bottom)); }
+    .tabbar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+        display: grid; grid-template-columns: repeat(5, 1fr);
+        height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+        padding: 6px 6px env(safe-area-inset-bottom);
+        border-top: 1px solid var(--line);
+        background: rgba(8, 12, 22, 0.78);
+        backdrop-filter: blur(24px) saturate(140%);
+        -webkit-backdrop-filter: blur(24px) saturate(140%);
+    }
+    :root[data-theme="light"] .tabbar { background: rgba(250, 251, 255, 0.82); }
+    .tabbar .nav-item { flex-direction: column; justify-content: center; gap: 3px; height: auto; padding: 4px 0; border-radius: 12px; font-size: 10px; }
+    .tabbar .nav-item.active::before { display: none; }
+    .tabbar .nav-item.active { background: transparent; }
+    .tabbar .nav-badge { position: absolute; top: 2px; right: calc(50% - 18px); min-width: 16px; height: 16px; padding: 0 4px; font-size: 9px; }
+    .tabbar .nav-item { position: relative; }
+    .toast { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 14px); }
+    .drawer-actions { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+    .source-actions { grid-template-columns: 1fr; }
+    .detail-grid { grid-template-columns: 1fr; }
+    .ver-actions .icon-btn[data-action="ver-copy"] { display: none; }
+    .pkg-actions .btn-sm span { display: none; }
+    .pkg-actions .btn-sm { width: 34px; padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+</style>
 </head>
 <body>
-    <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
-        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></symbol>
-        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></symbol>
-        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1M14 11a5 5 0 0 0-7.1-.1l-2 2A5 5 0 0 0 12 20l1.1-1.1"/></symbol>
-        <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
-        <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
-        <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9M8 5.2l8 4.5"/></symbol>
-        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
-        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
-        <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></symbol>
-        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-        <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    </svg>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.3 6.5 20.2l1.1-6.2L3 9.6l6.3-.9L12 3Z"/></symbol>
+    <symbol id="i-star-fill" viewBox="0 0 24 24"><path d="m12 3 2.7 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.3 6.5 20.2l1.1-6.2L3 9.6l6.3-.9L12 3Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1M14 11a5 5 0 0 0-7.1-.1l-2 2A5 5 0 0 0 12 20l1.1-1.1"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-rows" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M14 20h2M19 19h2v2h-2z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4M12 2v13"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4-4-8 8"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20 12V4h-8L3 13l8 8 9-9Z"/><circle cx="16" cy="8" r="1.5"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5Z"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+</svg>
 
-    <div class="page-shell">
-        <header>
-            <nav class="nav-row" aria-label="页面导航">
-                <a class="brand" href="./" aria-label="wwg151 Repo 首页">
-                    <span class="brand-mark">W</span>
-                    <span>wwg151</span>
-                </a>
-                <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深浅色主题">
-                    <svg class="icon theme-moon"><use href="#i-moon"/></svg>
-                    <svg class="icon theme-sun"><use href="#i-sun"/></svg>
-                </button>
-            </nav>
-
-            <section class="hero">
-                <div class="eyebrow"><span class="status-dot"></span>iOS JAILBREAK REPOSITORY</div>
-                <h1>wwg151's <span>Repo</span></h1>
-                <p class="hero-subtitle">iOS 越狱插件源</p>
-                <p class="hero-description">为 Sileo 与 Irisin 提供便捷的插件获取体验</p>
-                <div class="hero-tags" aria-label="支持的平台">
-                    <span>APT</span><span>Sileo</span><span>Irisin</span>
-                </div>
-            </section>
-        </header>
-
-        <main>
-            <section class="glass-card source-card" aria-labelledby="sourceTitle">
-                <div class="card-heading">
-                    <h2 class="card-title" id="sourceTitle"><svg class="icon"><use href="#i-link"/></svg>插件源地址</h2>
-                </div>
-                <div class="source-field">
-                    <code id="repoUrl" title="https://wwg151.github.io/">https://wwg151.github.io/</code>
-                    <button class="copy-btn" id="copyUrlBtn" type="button"><svg class="icon"><use href="#i-copy"/></svg>复制</button>
-                </div>
-                <div class="source-actions">
-                    <a class="source-btn primary" href="sileo://source/https://wwg151.github.io/"><svg class="icon"><use href="#i-download"/></svg>添加到 Sileo</a>
-                    <a class="source-btn secondary" href="irisin://repository/add?url=https://wwg151.github.io/"><svg class="icon"><use href="#i-download"/></svg>添加到 Irisin</a>
-                </div>
-            </section>
-
-            <section class="packages-section" aria-labelledby="packagesTitle">
-                <div class="section-heading">
-                    <h2 class="section-title" id="packagesTitle"><svg class="icon"><use href="#i-cube"/></svg>插件包列表</h2>
-                    <span class="count-badge" id="pkgCount" aria-live="polite">共 0 个包</span>
-                </div>
-
-                <div class="glass-card controls-card">
-                    <div class="search-wrap">
-                        <svg class="icon"><use href="#i-search"/></svg>
-                        <input class="search-box" id="searchInput" type="search" placeholder="搜索插件包..." autocomplete="off" aria-label="搜索插件包">
-                    </div>
-                    <div class="filter-row">
-                        <div class="select-wrap">
-                            <select class="filter-select" id="sectionFilter" aria-label="按分类筛选"><option value="">全部分类</option></select>
-                            <svg class="icon"><use href="#i-chevron"/></svg>
-                        </div>
-                        <div class="select-wrap">
-                            <select class="filter-select" id="archFilter" aria-label="按架构筛选"><option value="">全部架构</option></select>
-                            <svg class="icon"><use href="#i-chevron"/></svg>
-                        </div>
-                    </div>
-                    <div class="sort-row" aria-label="插件排序方式">
-                        <button class="sort-btn active" type="button" data-sort="name" aria-pressed="true">按名称</button>
-                        <button class="sort-btn" type="button" data-sort="new" aria-pressed="false">按最新</button>
-                    </div>
-                </div>
-
-                <div class="pkg-list" id="pkgList" aria-live="polite">
-                    <div class="pkg-card skeleton-card"><div class="skeleton skeleton-icon"></div><div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div><div class="skeleton skeleton-button"></div></div>
-                    <div class="pkg-card skeleton-card"><div class="skeleton skeleton-icon"></div><div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div><div class="skeleton skeleton-button"></div></div>
-                    <div class="pkg-card skeleton-card"><div class="skeleton skeleton-icon"></div><div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div><div class="skeleton skeleton-button"></div></div>
-                </div>
-            </section>
-
-            <a class="glass-card telegram-card" href="https://t.me/TrollStorePro" target="_blank" rel="noopener noreferrer">
-                <span class="telegram-icon"><svg class="icon"><use href="#i-send"/></svg></span>
-                <span class="telegram-copy"><small>关注我们</small><strong>TG 巨魔商店Pro--M哥</strong></span>
-                <span class="telegram-arrow"><svg class="icon"><use href="#i-arrow"/></svg></span>
-            </a>
-        </main>
-
-        <footer class="footer">Powered by wwg151 · GitHub Pages</footer>
-    </div>
-
-    <div class="modal-mask" id="versionModal" aria-hidden="true">
-        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="versionModalTitle">
-            <div class="modal-header">
-                <div><span class="modal-kicker">DOWNLOAD</span><h2 class="modal-title" id="versionModalTitle">选择版本下载</h2></div>
-                <button class="modal-x" type="button" data-close="versionModal" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+<div class="app">
+    <!-- ===== 侧栏 ===== -->
+    <aside class="sidebar">
+        <a class="brand" href="#/overview">
+            <span class="brand-mark">W</span>
+            <span class="brand-text"><strong>wwg151's Repo</strong><small>iOS 越狱插件源</small></span>
+        </a>
+        <nav class="nav" aria-label="主导航">
+            <div class="nav-label">REPOSITORY</div>
+            <a class="nav-item" href="#/overview" data-view="overview"><svg class="icon"><use href="#i-home"/></svg>概览</a>
+            <a class="nav-item" href="#/packages" data-view="packages"><svg class="icon"><use href="#i-cube"/></svg>插件</a>
+            <a class="nav-item" href="#/favorites" data-view="favorites"><svg class="icon"><use href="#i-star"/></svg>收藏<span class="nav-badge" id="favBadge"></span></a>
+            <a class="nav-item" href="#/changelog" data-view="changelog" id="navChangelog" hidden><svg class="icon"><use href="#i-clock"/></svg>更新日志</a>
+            <a class="nav-item" href="#/about" data-view="about"><svg class="icon"><use href="#i-info"/></svg>关于</a>
+        </nav>
+        <div class="sidebar-foot">
+            <div class="repo-status"><span class="status-dot loading" id="statusDot"></span><span id="statusText">正在连接仓库…</span></div>
+            <div class="theme-seg" role="group" aria-label="主题模式">
+                <button type="button" data-action="theme-mode" data-mode="auto" aria-pressed="true"><svg class="icon"><use href="#i-monitor"/></svg>自动</button>
+                <button type="button" data-action="theme-mode" data-mode="light" aria-pressed="false"><svg class="icon"><use href="#i-sun"/></svg>浅色</button>
+                <button type="button" data-action="theme-mode" data-mode="dark" aria-pressed="false"><svg class="icon"><use href="#i-moon"/></svg>深色</button>
             </div>
-            <div class="version-list" id="versionList"></div>
-            <div class="modal-bottom-actions"><button class="modal-action" type="button" data-close="versionModal">取消</button></div>
-        </section>
+            <a class="side-tg" href="https://t.me/TrollStorePro" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-send"/></svg>Telegram<small>@TrollStorePro</small></a>
+        </div>
+    </aside>
+
+    <!-- ===== 主区 ===== -->
+    <div class="main">
+        <header class="topbar is-plain" id="topbar"></header>
+        <div class="content" id="content">
+            <div class="content-inner" id="contentInner"></div>
+        </div>
+        <div class="progress"><span id="progressBar"></span></div>
+        <button class="to-top" type="button" id="toTop" data-action="to-top" aria-label="回到顶部"><svg class="icon"><use href="#i-arrow-up"/></svg></button>
     </div>
+</div>
 
-    <div class="modal-mask" id="detailModal" aria-hidden="true">
-        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
-            <div class="detail-hero">
-                <div id="detailIconWrap"></div>
-                <div class="modal-header">
-                    <div><span class="modal-kicker">PACKAGE DETAIL</span><h2 class="modal-title" id="detailModalTitle">包详情</h2></div>
-                </div>
-                <button class="modal-x" type="button" data-close="detailModal" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
-            </div>
-            <div id="detailContent"></div>
-            <div class="modal-bottom-actions">
-                <button class="modal-action accent" id="copyDownloadBtn" type="button"><svg class="icon"><use href="#i-copy"/></svg>复制下载链接</button>
-                <button class="modal-action" type="button" data-close="detailModal">关闭</button>
-            </div>
-        </section>
+<!-- ===== 底部 Tab（移动端） ===== -->
+<nav class="tabbar" aria-label="移动端导航">
+    <a class="nav-item" href="#/overview" data-view="overview"><svg class="icon"><use href="#i-home"/></svg>概览</a>
+    <a class="nav-item" href="#/packages" data-view="packages"><svg class="icon"><use href="#i-cube"/></svg>插件</a>
+    <a class="nav-item" href="#/favorites" data-view="favorites"><svg class="icon"><use href="#i-star"/></svg>收藏<span class="nav-badge" id="favBadgeM"></span></a>
+    <a class="nav-item" href="#/changelog" data-view="changelog" id="navChangelogM" hidden><svg class="icon"><use href="#i-clock"/></svg>日志</a>
+    <a class="nav-item" href="#/about" data-view="about"><svg class="icon"><use href="#i-info"/></svg>关于</a>
+</nav>
+
+<!-- ===== 详情抽屉 ===== -->
+<div class="scrim" id="scrim" data-action="close-drawer"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-head">
+        <span class="drawer-kicker">PACKAGE DETAIL</span>
+        <button class="icon-btn" type="button" data-action="close-drawer" aria-label="关闭详情"><svg class="icon"><use href="#i-close"/></svg></button>
     </div>
+    <div class="drawer-body" id="drawerBody"></div>
+</aside>
 
-    <div class="toast" id="toast" role="status" aria-live="polite">已复制到剪贴板</div>
+<!-- ===== 截图灯箱 ===== -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightboxImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+    <button type="button" data-action="close-lightbox" aria-label="关闭截图"><svg class="icon"><use href="#i-close"/></svg></button>
+</div>
 
-    <script>
-        const REPO_BASE = 'https://wwg151.github.io/';
-        let allPackages = [];
-        let currentDetailPkg = null;
-        let currentVersionPkg = null;
-        let downloadCounts = {};
-        let currentSort = 'name';
-        let pkgDates = {};
-        let toastTimer = null;
-        let lastFocusedElement = null;
+<div class="toast" id="toast" role="status" aria-live="polite">已复制到剪贴板</div>
 
-        const $ = (selector) => document.querySelector(selector);
-        const svgIcon = (name, extraClass = '') => `<svg class="icon ${extraClass}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
-        const escapeHtml = (value) => String(value ?? '').replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
+<script>
+(function () {
+    'use strict';
 
-        function syncTheme() {
-            const theme = document.documentElement.getAttribute('data-theme') || 'dark';
-            const toggle = $('#themeToggle');
-            toggle.setAttribute('aria-label', theme === 'dark' ? '切换到浅色主题' : '切换到深色主题');
-            $('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#070a12' : '#edf2f9');
-        }
+    /* ===== 配置与状态 ===== */
+    const REPO_BASE = 'https://wwg151.github.io/';
+    const COUNTER_BASE = 'https://api.counterapi.dev/v1/wwg151repo/';
+    const STORAGE = { theme: 'repo-theme-mode', favorites: 'repo-favorites', history: 'repo-search-history', mode: 'repo-view-mode' };
+    const ROUTES = ['overview', 'packages', 'favorites', 'changelog', 'about'];
+    const PAGE_SIZE = 30;
 
-        function toggleTheme() {
-            const root = document.documentElement;
-            const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            root.setAttribute('data-theme', next);
-            try { localStorage.setItem('repo-theme', next); } catch (e) {}
-            syncTheme();
-        }
+    const state = {
+        view: 'overview',
+        search: '', section: '', arch: '', author: '',
+        sort: 'name', mode: 'grid',
+        visible: PAGE_SIZE,
+        favorites: new Set(),
+        history: [],
+        themeMode: 'auto',
+        changelog: null
+    };
+    let allPackages = [];
+    let pkgDates = {};
+    let counts = {};
+    let countsReady = false;
+    let loadError = false;
+    let currentDetail = null;
+    let toastTimer = null;
+    let searchTimer = null;
+    let lastFocus = null;
 
-        function showToast(message) {
-            const toast = $('#toast');
-            toast.textContent = message;
-            toast.classList.add('show');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
-        }
+    /* ===== 工具 ===== */
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+    const esc = (v) => String(v ?? '').replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
+    const svg = (name, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+    const store = {
+        get(key, fallback) { try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
+        set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
+    };
 
-        async function copyText(text, successMessage) {
-            try {
-                if (navigator.clipboard && window.isSecureContext) {
-                    await navigator.clipboard.writeText(text);
-                } else {
-                    const textarea = document.createElement('textarea');
-                    textarea.value = text;
-                    textarea.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
-                    document.body.appendChild(textarea);
-                    textarea.select();
-                    const copied = document.execCommand('copy');
-                    textarea.remove();
-                    if (!copied) throw new Error('Copy failed');
-                }
-                showToast(successMessage);
-            } catch (e) {
-                showToast('复制失败，请手动复制');
-            }
-        }
+    function showToast(message) {
+        const toast = $('#toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+    }
 
-        function formatSize(bytes) {
-            if (bytes === null || bytes === undefined || bytes === '') return '';
-            const value = parseFloat(bytes);
-            if (Number.isNaN(value)) return '';
-            if (value >= 1073741824) return (value / 1073741824).toFixed(2) + ' GB';
-            if (value >= 1048576) return (value / 1048576).toFixed(1) + ' MB';
-            if (value >= 1024) return (value / 1024).toFixed(1) + ' KB';
-            return Math.round(value) + ' B';
-        }
-
-        function formatInstalledSize(kb) {
-            if (!kb) return '';
-            const value = parseFloat(kb);
-            return Number.isNaN(value) ? '' : formatSize(value * 1024);
-        }
-
-        function compareVersions(a, b) {
-            const partsA = String(a || '').split(/[._-]/);
-            const partsB = String(b || '').split(/[._-]/);
-            const length = Math.max(partsA.length, partsB.length);
-            for (let index = 0; index < length; index++) {
-                const numberA = parseInt(partsA[index], 10) || 0;
-                const numberB = parseInt(partsB[index], 10) || 0;
-                if (numberA !== numberB) return numberB - numberA;
-            }
-            return 0;
-        }
-
-        async function loadPkgDates() {
-            try {
-                const response = await fetch('dates.json', { cache: 'no-cache' });
-                if (!response.ok) return;
-                pkgDates = (await response.json()) || {};
-            } catch (e) {
-                pkgDates = {};
-            }
-        }
-
-        function fileDate(filename) {
-            if (!filename || !pkgDates) return '';
-            const path = String(filename).replace(/^(\.\/|\/)+/, '');
-            let decoded = path;
-            try { decoded = decodeURIComponent(path); } catch (e) {}
-            return pkgDates[decoded] || pkgDates[path] || pkgDates[filename] || '';
-        }
-
-        function packageDate(pkg) {
-            let latest = '';
-            (pkg.versions || []).forEach(version => {
-                const date = fileDate(version.filename);
-                if (date && date > latest) latest = date;
-            });
-            return latest;
-        }
-
-        function parseDepends(dependsString) {
-            if (!dependsString) return [];
-            return dependsString.split(',').map(item => {
-                const match = item.trim().match(/^([a-zA-Z0-9_+.\-]+)/);
-                return match ? match[1] : null;
-            }).filter(Boolean);
-        }
-
-        function parsePackages(text) {
-            const packages = [];
-            text.replace(/\r\n/g, '\n').split('\n\n').forEach(block => {
-                if (!block.trim()) return;
-                const pkg = {};
-                let currentKey = '';
-                block.split('\n').forEach(line => {
-                    if (line.startsWith(' ') && currentKey) {
-                        pkg[currentKey] += '\n' + line.trim();
-                        return;
-                    }
-                    const separator = line.indexOf(':');
-                    if (separator === -1) return;
-                    const key = line.substring(0, separator).trim();
-                    pkg[key] = line.substring(separator + 1).trim();
-                    currentKey = key;
-                });
-                if (!pkg.Package) return;
-                const item = {
-                    name: pkg.Package,
-                    displayName: pkg.Name || pkg.Package,
-                    desc: pkg.Description || '',
-                    section: pkg.Section || '未分类',
-                    author: pkg.Author || '',
-                    icon: pkg.Icon || '',
-                    screenshots: pkg.Screenshots ? pkg.Screenshots.split('\n').map(value => value.trim()).filter(Boolean) : [],
-                    versions: []
-                };
-                const version = {};
-                if (pkg.Version) version.version = pkg.Version;
-                if (pkg.Architecture) version.arch = pkg.Architecture;
-                if (pkg.Filename) version.filename = pkg.Filename;
-                if (pkg.Depends) version.depends = pkg.Depends;
-                if (pkg.Size) version.downloadSize = pkg.Size;
-                if (pkg['Installed-Size']) version.installedSize = pkg['Installed-Size'];
-                item.versions.push(version);
-                packages.push(item);
-            });
-            return packages;
-        }
-
-        async function loadPackages() {
-            try {
-                const response = await fetch('Packages', { cache: 'no-cache' });
-                if (!response.ok) throw new Error('Failed to load Packages');
-                const rawPackages = parsePackages(await response.text());
-                const packageMap = new Map();
-                rawPackages.forEach(pkg => {
-                    if (!packageMap.has(pkg.name)) {
-                        packageMap.set(pkg.name, pkg);
-                    } else {
-                        packageMap.get(pkg.name).versions.push(...pkg.versions);
-                    }
-                });
-                allPackages = Array.from(packageMap.values());
-                allPackages.forEach(pkg => pkg.versions.sort((a, b) => compareVersions(a.version, b.version)));
-                $('#pkgCount').textContent = `共 ${allPackages.length} 个包`;
-                populateFilters();
-                applyFilters();
-                loadDownloadCounts();
-
-                const deepPackage = new URLSearchParams(location.search).get('pkg');
-                if (deepPackage && allPackages.some(pkg => pkg.name === deepPackage)) {
-                    setTimeout(() => showDetailModal(deepPackage), 200);
-                }
-            } catch (e) {
-                $('#pkgCount').textContent = '共 0 个包';
-                $('#pkgList').innerHTML = '<div class="empty-state">无法加载插件包列表，请稍后刷新重试</div>';
-            }
-        }
-
-        function populateFilters() {
-            const sections = [...new Set(allPackages.map(pkg => pkg.section))].sort((a, b) => a.localeCompare(b));
-            const architectures = [...new Set(allPackages.flatMap(pkg => pkg.versions.map(version => version.arch).filter(Boolean)))].sort();
-            const sectionSelect = $('#sectionFilter');
-            const archSelect = $('#archFilter');
-            sectionSelect.innerHTML = '<option value="">全部分类</option>';
-            archSelect.innerHTML = '<option value="">全部架构</option>';
-            sections.forEach(section => {
-                const option = document.createElement('option');
-                option.value = section;
-                option.textContent = section;
-                sectionSelect.appendChild(option);
-            });
-            architectures.forEach(architecture => {
-                const option = document.createElement('option');
-                option.value = architecture;
-                option.textContent = architecture;
-                archSelect.appendChild(option);
-            });
-        }
-
-        function setSort(sort) {
-            currentSort = sort;
-            document.querySelectorAll('.sort-btn').forEach(button => {
-                const active = button.dataset.sort === sort;
-                button.classList.toggle('active', active);
-                button.setAttribute('aria-pressed', String(active));
-            });
-            applyFilters();
-        }
-
-        function applyFilters() {
-            const keyword = $('#searchInput').value.trim().toLowerCase();
-            const section = $('#sectionFilter').value;
-            const architecture = $('#archFilter').value;
-            let filtered = allPackages.filter(pkg => {
-                if (section && pkg.section !== section) return false;
-                if (architecture && !pkg.versions.some(version => version.arch === architecture)) return false;
-                if (!keyword) return true;
-                return [pkg.name, pkg.displayName, pkg.desc].some(value => String(value || '').toLowerCase().includes(keyword));
-            });
-            if (currentSort === 'new') {
-                filtered.sort((a, b) => {
-                    const dateA = packageDate(a);
-                    const dateB = packageDate(b);
-                    if (dateA === dateB) return a.name.localeCompare(b.name);
-                    if (!dateA) return 1;
-                    if (!dateB) return -1;
-                    return dateB.localeCompare(dateA);
-                });
+    async function copyText(text, successMessage) {
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
             } else {
-                filtered.sort((a, b) => a.name.localeCompare(b.name));
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                ta.remove();
+                if (!ok) throw new Error('copy failed');
             }
-            renderPackageList(filtered);
+            showToast(successMessage);
+        } catch (e) {
+            showToast('复制失败，请手动复制');
         }
+    }
 
-        function renderIcon(pkg, large = false) {
-            const image = pkg.icon ? `<img src="${escapeHtml(pkg.icon)}" alt="" loading="lazy" onerror="this.remove()">` : '';
-            return `<div class="pkg-icon${large ? ' large' : ''}">${svgIcon('cube')}${image}</div>`;
+    function formatSize(bytes) {
+        if (bytes === null || bytes === undefined || bytes === '') return '';
+        const v = parseFloat(bytes);
+        if (Number.isNaN(v)) return '';
+        if (v >= 1073741824) return (v / 1073741824).toFixed(2) + ' GB';
+        if (v >= 1048576) return (v / 1048576).toFixed(1) + ' MB';
+        if (v >= 1024) return (v / 1024).toFixed(1) + ' KB';
+        return Math.round(v) + ' B';
+    }
+    const formatInstalledSize = (kb) => (!kb || Number.isNaN(parseFloat(kb))) ? '' : formatSize(parseFloat(kb) * 1024);
+
+    function compareVersions(a, b) {
+        const pa = String(a || '').split(/[._-]/), pb = String(b || '').split(/[._-]/);
+        const len = Math.max(pa.length, pb.length);
+        for (let i = 0; i < len; i++) {
+            const na = parseInt(pa[i], 10) || 0, nb = parseInt(pb[i], 10) || 0;
+            if (na !== nb) return nb - na;
         }
+        return 0;
+    }
 
-        function renderPackageList(packages) {
-            const list = $('#pkgList');
-            if (!packages.length) {
-                list.innerHTML = `<div class="empty-state">${allPackages.length ? '没有匹配的插件包' : '暂无可显示的插件包'}</div>`;
-                return;
-            }
-            list.innerHTML = packages.map(pkg => {
-                const latest = pkg.versions[0] || {};
-                const versionCount = pkg.versions.length;
-                const buttonText = versionCount > 1 ? `下载 (${versionCount})` : '下载';
-                const size = latest.downloadSize ? formatSize(latest.downloadSize) : '';
-                const count = downloadCounts[pkg.name] || 0;
-                const meta = [
-                    `v${latest.version || '?'}`,
-                    pkg.section,
-                    latest.arch || '',
-                    size,
-                    count > 0 ? `↓${count}` : ''
-                ].filter(Boolean);
-                return `
-                    <article class="pkg-card" data-package="${escapeHtml(pkg.name)}">
-                        ${renderIcon(pkg)}
-                        <button class="pkg-info" type="button" data-action="detail" aria-label="查看 ${escapeHtml(pkg.displayName)} 详情">
-                            <span class="pkg-name">${escapeHtml(pkg.displayName)}</span>
-                            ${pkg.desc ? `<span class="pkg-desc">${escapeHtml(pkg.desc)}</span>` : ''}
-                            <span class="pkg-meta">${meta.map(item => `<span>${escapeHtml(item)}</span>`).join('')}</span>
-                        </button>
-                        <button class="pkg-download-btn" type="button" data-action="download">${svgIcon('download')}${escapeHtml(buttonText)}</button>
-                    </article>`;
-            }).join('');
-        }
+    function timeAgo(dateStr) {
+        if (!dateStr) return '';
+        const t = new Date(String(dateStr).replace(/\./g, '-').replace(' ', 'T'));
+        if (isNaN(t.getTime())) return dateStr;
+        const days = Math.floor((Date.now() - t.getTime()) / 86400000);
+        if (days <= 0) return '今天';
+        if (days < 30) return days + ' 天前';
+        if (days < 365) return Math.floor(days / 30) + ' 个月前';
+        return String(dateStr).slice(0, 10);
+    }
 
-        async function loadDownloadCounts() {
-            const packages = [...allPackages];
-            for (const pkg of packages) {
-                try {
-                    const response = await fetch(`https://api.counterapi.dev/v1/wwg151repo/${encodeURIComponent(pkg.name)}/`, { mode: 'cors' });
-                    if (!response.ok) continue;
-                    const data = await response.json();
-                    downloadCounts[pkg.name] = data.count || 0;
-                    applyFilters();
-                } catch (e) {}
-            }
-        }
+    function authorKey(author) {
+        const name = String(author || '').replace(/\s*<[^>]*>\s*/g, '').trim();
+        return name || '未知';
+    }
 
-        function openModal(id) {
-            document.querySelectorAll('.modal-mask.show').forEach(modal => {
-                if (modal.id !== id) closeModal(modal.id, false);
+    function hl(text) {
+        const t = String(text ?? '');
+        const k = state.search.trim();
+        if (!k) return esc(t);
+        const i = t.toLowerCase().indexOf(k.toLowerCase());
+        if (i < 0) return esc(t);
+        return esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + k.length)) + '</mark>' + esc(t.slice(i + k.length));
+    }
+
+    function makeQr(text) {
+        if (typeof qrcode !== 'function') return '';
+        try {
+            const qr = qrcode(0, 'M');
+            qr.addData(text);
+            qr.make();
+            return qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+        } catch (e) { return ''; }
+    }
+
+    /* ===== 主题 ===== */
+    const mq = window.matchMedia('(prefers-color-scheme: light)');
+    state.themeMode = (() => { try { const m = localStorage.getItem(STORAGE.theme); return ['auto', 'dark', 'light'].includes(m) ? m : 'auto'; } catch (e) { return 'auto'; } })();
+    function applyTheme() {
+        const resolved = state.themeMode === 'auto' ? (mq.matches ? 'light' : 'dark') : state.themeMode;
+        document.documentElement.setAttribute('data-theme', resolved);
+        document.documentElement.setAttribute('data-theme-mode', state.themeMode);
+        $('meta[name="theme-color"]').setAttribute('content', resolved === 'dark' ? '#060910' : '#edf1f8');
+        $$('.theme-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === state.themeMode)));
+    }
+    function setThemeMode(mode) {
+        state.themeMode = mode;
+        try { localStorage.setItem(STORAGE.theme, mode); } catch (e) {}
+        applyTheme();
+    }
+    mq.addEventListener('change', () => { if (state.themeMode === 'auto') applyTheme(); });
+
+    /* ===== 数据加载 ===== */
+    async function loadPkgDates() {
+        try {
+            const r = await fetch('dates.json', { cache: 'no-cache' });
+            if (r.ok) pkgDates = (await r.json()) || {};
+        } catch (e) { pkgDates = {}; }
+    }
+    function fileDate(filename) {
+        if (!filename) return '';
+        const path = String(filename).replace(/^(\.\/|\/)+/, '');
+        let decoded = path;
+        try { decoded = decodeURIComponent(path); } catch (e) {}
+        return pkgDates[decoded] || pkgDates[path] || pkgDates[filename] || '';
+    }
+    function packageDate(pkg) {
+        let latest = '';
+        (pkg.versions || []).forEach(v => { const d = fileDate(v.filename); if (d && d > latest) latest = d; });
+        return latest;
+    }
+
+    function parsePackages(text) {
+        const packages = [];
+        text.replace(/\r\n/g, '\n').split('\n\n').forEach(block => {
+            if (!block.trim()) return;
+            const pkg = {};
+            let currentKey = '';
+            block.split('\n').forEach(line => {
+                if (line.startsWith(' ') && currentKey) { pkg[currentKey] += '\n' + line.trim(); return; }
+                const sep = line.indexOf(':');
+                if (sep === -1) return;
+                const key = line.substring(0, sep).trim();
+                pkg[key] = line.substring(sep + 1).trim();
+                currentKey = key;
             });
-            lastFocusedElement = document.activeElement;
-            const mask = document.getElementById(id);
-            mask.classList.add('show');
-            mask.setAttribute('aria-hidden', 'false');
-            document.body.classList.add('modal-open');
-            requestAnimationFrame(() => mask.querySelector('button')?.focus());
+            if (!pkg.Package) return;
+            const version = {};
+            if (pkg.Version) version.version = pkg.Version;
+            if (pkg.Architecture) version.arch = pkg.Architecture;
+            if (pkg.Filename) version.filename = pkg.Filename;
+            if (pkg.Depends) version.depends = pkg.Depends;
+            if (pkg.Size) version.downloadSize = pkg.Size;
+            if (pkg['Installed-Size']) version.installedSize = pkg['Installed-Size'];
+            packages.push({
+                name: pkg.Package,
+                displayName: pkg.Name || pkg.Package,
+                desc: pkg.Description || '',
+                section: pkg.Section || '未分类',
+                author: pkg.Author || '',
+                icon: pkg.Icon || '',
+                screenshots: pkg.Screenshots ? pkg.Screenshots.split('\n').map(s => s.trim()).filter(Boolean) : [],
+                versions: [version]
+            });
+        });
+        return packages;
+    }
+
+    function parseDepends(dependsString) {
+        if (!dependsString) return [];
+        return dependsString.split(',').map(item => {
+            const m = item.trim().match(/^([a-zA-Z0-9_+.\-]+)/);
+            return m ? m[1] : null;
+        }).filter(Boolean);
+    }
+
+    function setStatus(type, text) {
+        const dot = $('#statusDot'), label = $('#statusText');
+        dot.className = 'status-dot ' + type;
+        label.textContent = text;
+    }
+
+    async function loadPackages() {
+        loadError = false;
+        try {
+            const r = await fetch('Packages', { cache: 'no-cache' });
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            const raw = parsePackages(await r.text());
+            const map = new Map();
+            raw.forEach(p => {
+                if (!map.has(p.name)) map.set(p.name, p);
+                else map.get(p.name).versions.push(...p.versions);
+            });
+            allPackages = Array.from(map.values());
+            allPackages.forEach(p => p.versions.sort((a, b) => compareVersions(a.version, b.version)));
+            setStatus('', `源在线 · ${allPackages.length} 个插件包`);
+            render();
+            loadCounts();
+            const deep = new URLSearchParams(location.search).get('pkg');
+            if (deep && allPackages.some(p => p.name === deep)) setTimeout(() => showDetail(deep), 250);
+        } catch (e) {
+            loadError = true;
+            setStatus('error', '无法连接仓库');
+            render();
         }
+    }
 
-        function closeModal(id, restoreFocus = true) {
-            const mask = document.getElementById(id);
-            if (!mask) return;
-            mask.classList.remove('show');
-            mask.setAttribute('aria-hidden', 'true');
-            if (id === 'detailModal') history.replaceState(null, '', location.pathname);
-            if (!document.querySelector('.modal-mask.show')) {
-                document.body.classList.remove('modal-open');
-                if (restoreFocus && lastFocusedElement instanceof HTMLElement) lastFocusedElement.focus();
-            }
-        }
+    async function loadCounts() {
+        if (!allPackages.length) return;
+        const results = await Promise.allSettled(allPackages.map(p =>
+            fetch(COUNTER_BASE + encodeURIComponent(p.name) + '/', { mode: 'cors' }).then(r => { if (!r.ok) throw 0; return r.json(); })
+        ));
+        results.forEach((res, i) => { if (res.status === 'fulfilled') counts[allPackages[i].name] = res.value.count || 0; });
+        countsReady = true;
+        render();
+    }
 
-        function versionMarkup(pkg) {
-            return pkg.versions.map((version, index) => {
-                const size = version.downloadSize ? formatSize(version.downloadSize) : '';
-                return `
-                    <button class="version-item" type="button" data-version-index="${index}">
-                        <span><span class="version-num">v${escapeHtml(version.version || '?')}${size ? ` · ${escapeHtml(size)}` : ''}</span><span class="version-arch" style="display:block">架构: ${escapeHtml(version.arch || '未知')}</span></span>
-                        <span class="version-download-icon">${svgIcon('download')}</span>
-                    </button>`;
-            }).join('');
-        }
+    async function loadChangelog() {
+        try {
+            const r = await fetch('changelog.json', { cache: 'no-cache' });
+            if (!r.ok) return;
+            const data = await r.json();
+            if (Array.isArray(data) && data.length) state.changelog = data;
+        } catch (e) { state.changelog = null; }
+    }
 
-        function showVersionModal(packageName) {
-            const pkg = allPackages.find(item => item.name === packageName);
-            if (!pkg || !pkg.versions.length) {
-                showToast('暂无可下载版本');
-                return;
-            }
-            currentVersionPkg = pkg;
-            $('#versionModalTitle').textContent = `${pkg.displayName} - 选择版本`;
-            $('#versionList').innerHTML = versionMarkup(pkg);
-            openModal('versionModal');
-        }
+    /* ===== 路由 ===== */
+    function parseHash() {
+        const h = location.hash.replace(/^#\/?/, '').split('?')[0];
+        return ROUTES.includes(h) ? h : 'overview';
+    }
+    function navigate(view) { location.hash = '/' + view; }
+    window.addEventListener('hashchange', () => {
+        state.view = parseHash();
+        state.visible = PAGE_SIZE;
+        render();
+        $('#content').scrollTop = 0;
+    });
 
-        function showDetailModal(packageName) {
-            const pkg = allPackages.find(item => item.name === packageName);
-            if (!pkg) return;
-            currentDetailPkg = pkg;
-            const latest = pkg.versions[0] || {};
-            $('#detailIconWrap').innerHTML = renderIcon(pkg, true);
-            $('#detailModalTitle').textContent = pkg.displayName;
+    /* ===== 侧栏状态 ===== */
+    function syncNav() {
+        $$('[data-view]').forEach(el => el.classList.toggle('active', el.dataset.view === state.view));
+        const n = state.favorites.size;
+        $('#favBadge').textContent = n ? String(n) : '';
+        $('#favBadgeM').textContent = n ? String(n) : '';
+        const hasLog = !!state.changelog;
+        $('#navChangelog').hidden = !hasLog;
+        $('#navChangelogM').hidden = !hasLog;
+        if (!hasLog && state.view === 'changelog') { state.view = 'about'; }
+    }
 
-            const dependencies = parseDepends(latest.depends);
-            const dependenciesHtml = dependencies.length ? dependencies.map(dependency => {
-                if (allPackages.some(item => item.name === dependency)) {
-                    return `<button class="dep-link" type="button" data-dependency="${escapeHtml(dependency)}">${escapeHtml(dependency)}</button>`;
-                }
-                return `<span>${escapeHtml(dependency)}</span>`;
-            }).join(', ') : '无';
-
-            const screenshotsHtml = pkg.screenshots.length ? `
-                <div class="detail-section"><div class="detail-label">截图</div><div class="screenshots">${pkg.screenshots.map(url => `<img src="${escapeHtml(url)}" alt="${escapeHtml(pkg.displayName)} 截图" loading="lazy" onerror="this.remove()">`).join('')}</div></div>` : '';
-
-            $('#detailContent').innerHTML = `
-                <div class="detail-section"><div class="detail-label">包名</div><div class="detail-value mono">${escapeHtml(pkg.name)}</div></div>
-                <div class="detail-section"><div class="detail-label">描述</div><div class="detail-value">${escapeHtml(pkg.desc || '无描述')}</div></div>
-                <div class="detail-grid">
-                    <div class="detail-section"><div class="detail-label">分类</div><div class="detail-value">${escapeHtml(pkg.section)}</div></div>
-                    <div class="detail-section"><div class="detail-label">作者</div><div class="detail-value">${escapeHtml(pkg.author || '未知')}</div></div>
-                    <div class="detail-section"><div class="detail-label">下载大小</div><div class="detail-value">${escapeHtml(latest.downloadSize ? formatSize(latest.downloadSize) : '未知')}</div></div>
-                    <div class="detail-section"><div class="detail-label">安装后大小</div><div class="detail-value">${escapeHtml(latest.installedSize ? formatInstalledSize(latest.installedSize) : '未知')}</div></div>
+    /* ===== 顶栏 ===== */
+    function renderTopbar() {
+        const tb = $('#topbar');
+        const isList = state.view === 'packages' || state.view === 'favorites';
+        tb.classList.toggle('is-plain', !isList);
+        const brand = `<a class="brand mobile-brand" href="#/overview"><span class="brand-mark">W</span><span class="brand-text"><strong>wwg151's Repo</strong><small>iOS 越狱插件源</small></span></a>`;
+        if (!isList) { tb.innerHTML = brand; return; }
+        const sections = [...new Set(allPackages.map(p => p.section))].sort((a, b) => a.localeCompare(b, 'zh'));
+        const archs = [...new Set(allPackages.flatMap(p => p.versions.map(v => v.arch).filter(Boolean)))].sort();
+        const authors = [...new Set(allPackages.map(p => authorKey(p.author)))].sort((a, b) => a.localeCompare(b, 'zh'));
+        const opt = (list, current, allLabel) => `<option value="">${allLabel}</option>` + list.map(v => `<option value="${esc(v)}"${v === current ? ' selected' : ''}>${esc(v)}</option>`).join('');
+        tb.innerHTML = `${brand}
+            <div class="toolbar">
+                <div class="search-wrap">
+                    ${svg('search')}
+                    <input class="search-input" id="searchInput" type="search" placeholder="搜索插件名、描述或作者…" autocomplete="off" value="${esc(state.search)}" aria-label="搜索插件包">
+                    <kbd class="kbd">⌘K</kbd>
+                    <div class="history" id="searchHistory" hidden></div>
                 </div>
-                <div class="detail-section"><div class="detail-label">依赖</div><div class="detail-value">${dependenciesHtml}</div></div>
-                ${screenshotsHtml}
-                <div class="detail-section"><div class="detail-label">版本列表 (${pkg.versions.length})</div><div class="version-list" id="detailVersionList">${versionMarkup(pkg)}</div></div>`;
-            openModal('detailModal');
-            history.replaceState(null, '', '?pkg=' + encodeURIComponent(pkg.name));
+                <div class="toolbar-group">
+                    <div class="select-wrap">
+                        <select class="select" id="sortSelect" aria-label="排序方式">
+                            <option value="name"${state.sort === 'name' ? ' selected' : ''}>按名称</option>
+                            <option value="new"${state.sort === 'new' ? ' selected' : ''}>按最新</option>
+                            <option value="downloads"${state.sort === 'downloads' ? ' selected' : ''}>按下载量</option>
+                            <option value="size"${state.sort === 'size' ? ' selected' : ''}>按大小</option>
+                        </select>
+                        ${svg('chevron')}
+                    </div>
+                    <div class="seg" role="group" aria-label="视图模式" id="modeSeg">
+                        <button type="button" data-action="view-mode" data-mode="grid" aria-pressed="${state.mode === 'grid'}" aria-label="网格视图">${svg('grid')}</button>
+                        <button type="button" data-action="view-mode" data-mode="list" aria-pressed="${state.mode === 'list'}" aria-label="列表视图">${svg('list')}</button>
+                        <button type="button" data-action="view-mode" data-mode="compact" aria-pressed="${state.mode === 'compact'}" aria-label="紧凑视图">${svg('rows')}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="filters">
+                <div class="select-wrap"><select class="select" id="sectionFilter" aria-label="按分类筛选">${opt(sections, state.section, '全部分类')}</select>${svg('chevron')}</div>
+                <div class="select-wrap"><select class="select" id="archFilter" aria-label="按架构筛选">${opt(archs, state.arch, '全部架构')}</select>${svg('chevron')}</div>
+                <div class="select-wrap"><select class="select" id="authorFilter" aria-label="按作者筛选">${opt(authors, state.author, '全部作者')}</select>${svg('chevron')}</div>
+                <button type="button" class="filter-clear" data-action="clear-filters">${svg('close')}清除筛选</button>
+            </div>`;
+    }
+
+    function renderSearchHistory() {
+        const box = $('#searchHistory');
+        if (!box) return;
+        const items = state.history.slice(0, 5);
+        if (!items.length) { box.hidden = true; return; }
+        box.innerHTML = `<div class="history-head"><span>最近搜索</span><button type="button" data-action="clear-history">清除</button></div>
+            <div class="history-list">${items.map(h => `<button type="button" data-action="use-history" data-value="${esc(h)}">${esc(h)}</button>`).join('')}</div>`;
+        box.hidden = false;
+    }
+    function pushHistory(keyword) {
+        const k = keyword.trim();
+        if (!k) return;
+        state.history = [k, ...state.history.filter(h => h !== k)].slice(0, 8);
+        store.set(STORAGE.history, state.history);
+    }
+
+    /* ===== 过滤与排序 ===== */
+    function filterPackages() {
+        const k = state.search.trim().toLowerCase();
+        return allPackages.filter(p => {
+            if (state.view === 'favorites' && !state.favorites.has(p.name)) return false;
+            if (state.section && p.section !== state.section) return false;
+            if (state.arch && !p.versions.some(v => v.arch === state.arch)) return false;
+            if (state.author && authorKey(p.author) !== state.author) return false;
+            if (!k) return true;
+            return [p.name, p.displayName, p.desc, p.author].some(v => String(v || '').toLowerCase().includes(k));
+        });
+    }
+    function sortPackages(list) {
+        const arr = [...list];
+        switch (state.sort) {
+            case 'new':
+                arr.sort((a, b) => {
+                    const da = packageDate(a), db = packageDate(b);
+                    if (da === db) return a.displayName.localeCompare(b.displayName, 'zh');
+                    if (!da) return 1;
+                    if (!db) return -1;
+                    return db.localeCompare(da);
+                });
+                break;
+            case 'downloads':
+                arr.sort((a, b) => (counts[b.name] || 0) - (counts[a.name] || 0) || a.displayName.localeCompare(b.displayName, 'zh'));
+                break;
+            case 'size':
+                arr.sort((a, b) => (parseFloat(b.versions[0]?.downloadSize) || 0) - (parseFloat(a.versions[0]?.downloadSize) || 0));
+                break;
+            default:
+                arr.sort((a, b) => a.displayName.localeCompare(b.displayName, 'zh'));
         }
+        return arr;
+    }
 
-        function downloadFile(filename, packageName) {
-            if (!filename) {
-                showToast('下载地址未找到');
-                return;
-            }
-            window.open(REPO_BASE + filename, '_blank', 'noopener');
-            closeModal('versionModal', false);
-            closeModal('detailModal', false);
-            document.body.classList.remove('modal-open');
-            showToast('开始下载...');
-            if (packageName) {
-                fetch(`https://api.counterapi.dev/v1/wwg151repo/${encodeURIComponent(packageName)}/up`, { mode: 'cors' }).catch(() => {});
-            }
+    /* ===== 渲染：图标 / 卡片 ===== */
+    function iconHtml(pkg, large = false) {
+        const img = pkg.icon ? `<img src="${esc(pkg.icon)}" alt="" loading="lazy" onerror="this.remove()">` : '';
+        return `<div class="pkg-icon${large ? ' large' : ''}">${svg('cube')}${img}</div>`;
+    }
+    function cardHtml(pkg) {
+        const latest = pkg.versions[0] || {};
+        const fav = state.favorites.has(pkg.name);
+        const count = counts[pkg.name] || 0;
+        const size = latest.downloadSize ? formatSize(latest.downloadSize) : '';
+        const date = packageDate(pkg);
+        const meta = [
+            `<span class="tag">${esc(pkg.section)}</span>`,
+            latest.arch ? `<span>${esc(latest.arch)}</span>` : '',
+            size ? `<span>${esc(size)}</span>` : '',
+            count ? `<span class="dl">${svg('download')}${count}</span>` : ''
+        ].filter(Boolean).join('');
+        return `<article class="pkg-card" data-package="${esc(pkg.name)}">
+            ${iconHtml(pkg)}
+            <div class="pkg-body">
+                <div class="pkg-head">
+                    <button type="button" class="pkg-name" data-action="detail" title="${esc(pkg.displayName)}">${hl(pkg.displayName)}</button>
+                    <span class="pkg-ver">v${esc(latest.version || '?')}</span>
+                    ${date ? `<span class="pkg-date">${timeAgo(date)}</span>` : ''}
+                </div>
+                ${pkg.desc ? `<p class="pkg-desc">${hl(pkg.desc)}</p>` : ''}
+                <div class="pkg-meta">${meta}</div>
+            </div>
+            <div class="pkg-actions">
+                <button type="button" class="icon-btn${fav ? ' is-fav' : ''}" data-action="fav" aria-pressed="${fav}" aria-label="${fav ? '取消收藏' : '收藏'} ${esc(pkg.displayName)}">${svg(fav ? 'star-fill' : 'star', fav ? 'fill' : '')}</button>
+                <button type="button" class="btn btn-soft btn-sm" data-action="download">${svg('download')}<span>下载</span></button>
+            </div>
+        </article>`;
+    }
+    function skeletonHtml(n) {
+        return Array.from({ length: n }).map(() => `<div class="pkg-card" style="pointer-events:none">
+            <div class="skeleton skeleton-icon"></div>
+            <div class="pkg-body"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-short"></div></div>
+            <div class="skeleton skeleton-btn"></div></div>`).join('');
+    }
+
+    function renderList() {
+        const list = $('#pkgList');
+        if (!list) return;
+        if (loadError) {
+            list.innerHTML = `<div class="empty">${svg('refresh')}<strong>无法加载插件包列表</strong>请检查网络后重试<br><button type="button" class="btn btn-soft btn-sm" data-action="retry">重新加载</button></div>`;
+            return;
         }
+        if (!allPackages.length) { list.innerHTML = skeletonHtml(4); return; }
+        const filtered = sortPackages(filterPackages());
+        const counter = $('#resultCount');
+        if (counter) counter.textContent = `${filtered.length} 个插件包`;
+        if (!filtered.length) {
+            const isFav = state.view === 'favorites';
+            list.innerHTML = `<div class="empty">${svg(isFav ? 'star' : 'search')}<strong>${isFav ? '还没有收藏的插件' : '没有匹配的插件包'}</strong>${isFav ? '在插件列表中点击星标即可收藏' : '试试更换关键词或清除筛选条件'}<br>${isFav ? '<a class="btn btn-soft btn-sm" href="#/packages">去逛逛插件</a>' : '<button type="button" class="btn btn-soft btn-sm" data-action="clear-filters">清除筛选</button>'}</div>`;
+            return;
+        }
+        const shown = filtered.slice(0, state.visible);
+        list.className = `pkg-list mode-${state.mode}`;
+        list.innerHTML = shown.map(cardHtml).join('') +
+            (filtered.length > state.visible ? `<button type="button" class="btn load-more" data-action="load-more">加载更多（还有 ${filtered.length - state.visible} 个）</button>` : '');
+    }
 
-        $('#themeToggle').addEventListener('click', toggleTheme);
-        $('#copyUrlBtn').addEventListener('click', () => copyText($('#repoUrl').textContent, '已复制到剪贴板'));
-        $('#copyDownloadBtn').addEventListener('click', () => {
-            const latest = currentDetailPkg?.versions[0];
-            if (!latest?.filename) {
-                showToast('下载地址未找到');
-                return;
+    /* ===== 渲染：各视图 ===== */
+    function overviewHtml() {
+        const total = allPackages.length;
+        const sections = new Set(allPackages.map(p => p.section)).size;
+        const archs = [...new Set(allPackages.flatMap(p => p.versions.map(v => v.arch).filter(Boolean)))];
+        const totalDl = Object.values(counts).reduce((s, n) => s + n, 0);
+        let latest = '';
+        allPackages.forEach(p => { const d = packageDate(p); if (d && d > latest) latest = d; });
+        const recent = sortPackages([...allPackages]).filter(p => packageDate(p)).sort((a, b) => packageDate(b).localeCompare(packageDate(a))).slice(0, 10);
+        const popular = [...allPackages].sort((a, b) => (counts[b.name] || 0) - (counts[a.name] || 0)).slice(0, 6);
+        const qr = makeQr(REPO_BASE);
+        return `
+        <section class="hero">
+            <div class="hero-text">
+                <span class="eyebrow"><span class="status-dot"></span>IOS JAILBREAK REPOSITORY</span>
+                <h1>wwg151's <span>Repo</span></h1>
+                <p class="hero-sub">精选 iOS 越狱插件，支持 Sileo、Irisin、Zebra、Installer 一键添加，自动同步最新版本。</p>
+                <div class="hero-chips">
+                    <span class="chip">${svg('box')}APT 源</span>
+                    ${archs.map(a => `<span class="chip">${svg('cpu')}${esc(a)}</span>`).join('')}
+                    <span class="chip">${svg('trend')}持续更新</span>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat"><span class="stat-label">${svg('cube')}插件包</span><span class="stat-value">${total}<small>个</small></span></div>
+                <div class="stat"><span class="stat-label">${svg('tag')}分类</span><span class="stat-value">${sections}<small>类</small></span></div>
+                <div class="stat"><span class="stat-label">${svg('download')}累计下载</span><span class="stat-value">${countsReady ? (totalDl > 9999 ? (totalDl / 10000).toFixed(1) + ' 万' : totalDl) : '—'}<small>次</small></span></div>
+                <div class="stat"><span class="stat-label">${svg('clock')}最近更新</span><span class="stat-value" style="font-size:16px">${latest ? timeAgo(latest) : '—'}</span></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-head"><h2 class="section-title">${svg('link')}添加插件源</h2><button type="button" class="section-more" data-action="copy-url">${svg('copy')}复制源地址</button></div>
+            <div class="glass source-card">
+                <div>
+                    <div class="source-field">
+                        <code id="repoUrl" title="${REPO_BASE}">${REPO_BASE}</code>
+                        <button type="button" class="btn btn-soft btn-sm" data-action="copy-url">${svg('copy')}复制</button>
+                    </div>
+                    <div class="source-actions">
+                        <a class="btn btn-primary" href="sileo://source/https://wwg151.github.io/">${svg('download')}添加到 Sileo</a>
+                        <a class="btn" href="irisin://repository/add?url=https://wwg151.github.io/">${svg('download')}添加到 Irisin</a>
+                        <a class="btn" href="zebra://source/add/https://wwg151.github.io/">${svg('download')}添加到 Zebra</a>
+                        <a class="btn" href="installer://api/repo?url=https://wwg151.github.io/">${svg('download')}添加到 Installer</a>
+                    </div>
+                </div>
+                <div class="qr-panel">
+                    ${qr || '<div class="qr-missing">二维码组件加载中…</div>'}
+                    <small>扫码添加源</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-head"><h2 class="section-title">${svg('clock')}最近更新</h2><a class="section-more" href="#/packages" data-view-link="packages">全部插件${svg('arrow')}</a></div>
+            ${recent.length ? `<div class="h-scroll">${recent.map(p => {
+                const latestV = p.versions[0] || {};
+                return `<button type="button" class="recent-card" data-action="detail" data-package="${esc(p.name)}">
+                    ${iconHtml(p)}
+                    <span class="recent-name">${esc(p.displayName)}</span>
+                    <span class="recent-meta"><span class="mono">v${esc(latestV.version || '?')}</span><span>${timeAgo(packageDate(p))}</span></span>
+                </button>`;
+            }).join('')}</div>` : `<div class="empty" style="padding:28px">暂无更新日期信息（需要仓库提供 dates.json）</div>`}
+        </section>
+
+        <section class="section">
+            <div class="section-head"><h2 class="section-title">${svg('trend')}热门下载</h2><a class="section-more" href="#/packages" data-view-link="packages" data-sort="downloads">按下载量排序${svg('arrow')}</a></div>
+            ${popular.length ? `<div class="popular-list">${popular.map((p, i) => `<button type="button" class="popular-item" data-action="detail" data-package="${esc(p.name)}">
+                <span class="rank${i < 3 ? ' top' : ''}">${String(i + 1).padStart(2, '0')}</span>
+                ${iconHtml(p)}
+                <span class="popular-info"><strong>${esc(p.displayName)}</strong><small>${esc(p.section)} · v${esc(p.versions[0]?.version || '?')}</small></span>
+                <span class="popular-dl">${svg('download')}${countsReady ? (counts[p.name] || 0) : '…'}</span>
+            </button>`).join('')}</div>` : '<div class="empty" style="padding:28px">暂无插件包</div>'}
+        </section>
+
+        <section class="section">
+            <a class="glass telegram-card" href="https://t.me/TrollStorePro" target="_blank" rel="noopener noreferrer">
+                <span class="telegram-icon">${svg('send')}</span>
+                <span class="telegram-copy"><small>加入频道，获取插件更新与使用交流</small><strong>TG 巨魔商店Pro -- M哥</strong></span>
+                <span class="arrow">${svg('arrow')}</span>
+            </a>
+        </section>`;
+    }
+
+    function listHtml() {
+        const isFav = state.view === 'favorites';
+        return `<div class="list-head">
+            <h2>${isFav ? '我的收藏' : '全部插件'}<small id="resultCount">${allPackages.length} 个插件包</small></h2>
+            <button type="button" class="btn btn-soft btn-sm" data-action="${isFav ? 'refresh' : 'refresh'}">${svg('refresh')}刷新</button>
+        </div>
+        <div class="pkg-list mode-grid" id="pkgList">${skeletonHtml(4)}</div>`;
+    }
+
+    function changelogHtml() {
+        const logs = state.changelog || [];
+        if (!logs.length) return `<div class="empty">${svg('clock')}<strong>暂无更新日志</strong>仓库根目录添加 changelog.json 后自动显示</div>`;
+        return `<div class="list-head"><h2>更新日志<small>${logs.length} 条记录</small></h2></div>
+        <div class="timeline">${logs.map(log => `<article class="log-item">
+            <div class="log-head"><strong>${esc(log.title || log.version || '更新')}</strong>${log.version ? `<span class="tag violet">v${esc(log.version)}</span>` : ''}${log.date ? `<time>${esc(log.date)}</time>` : ''}</div>
+            ${Array.isArray(log.items) && log.items.length ? `<ul>${log.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : (log.note ? `<p style="color:var(--text-2);font-size:13px;line-height:1.7">${esc(log.note)}</p>` : '')}
+        </article>`).join('')}</div>`;
+    }
+
+    function aboutHtml() {
+        return `<div class="list-head"><h2>关于本源</h2></div>
+        <div class="about-grid">
+            <div class="glass about-card">
+                <h2>wwg151's Repo</h2>
+                <p>这是一个面向 iOS 越狱用户的 APT 插件源，收录自研与精选的越狱插件，支持 Sileo、Irisin、Zebra、Installer 等主流包管理器一键添加。源数据由 GitHub Pages 托管，页面为纯前端单文件实现，所有信息实时读取仓库的 Packages 与 dates.json。</p>
+                <div class="steps">
+                    <div class="step"><span class="step-num">1</span><div><strong>复制源地址</strong><span>在概览页复制 https://wwg151.github.io/ 或扫码</span></div></div>
+                    <div class="step"><span class="step-num">2</span><div><strong>添加到包管理器</strong><span>点击「添加到 Sileo / Irisin / Zebra / Installer」按钮，或在 App 内手动添加源</span></div></div>
+                    <div class="step"><span class="step-num">3</span><div><strong>安装插件</strong><span>刷新源列表后搜索插件安装，依赖会自动处理</span></div></div>
+                </div>
+                <div class="disclaimer">免责声明：越狱存在风险，请根据设备与系统版本选择兼容插件，并在操作前做好备份。本源仅提供插件分发，插件版权与维护归原作者所有。</div>
+            </div>
+            <div style="display:grid;gap:12px">
+                <div class="glass side-card">
+                    <h3>${svg('info')}仓库信息</h3>
+                    <div class="kv"><span>源地址</span><strong class="mono" style="font-size:11.5px">wwg151.github.io</strong></div>
+                    <div class="kv"><span>插件数量</span><strong>${allPackages.length}</strong></div>
+                    <div class="kv"><span>支持架构</span><strong>${[...new Set(allPackages.flatMap(p => p.versions.map(v => v.arch).filter(Boolean)))].join(' / ') || '—'}</strong></div>
+                    <div class="kv"><span>托管</span><strong>GitHub Pages</strong></div>
+                </div>
+                <a class="glass telegram-card" href="https://t.me/TrollStorePro" target="_blank" rel="noopener noreferrer" style="display:flex">
+                    <span class="telegram-icon">${svg('send')}</span>
+                    <span class="telegram-copy"><small>反馈与交流</small><strong>@TrollStorePro</strong></span>
+                    <span class="arrow">${svg('arrow')}</span>
+                </a>
+            </div>
+        </div>`;
+    }
+
+    /* ===== 渲染入口 ===== */
+    function render() {
+        syncNav();
+        renderTopbar();
+        const inner = $('#contentInner');
+        switch (state.view) {
+            case 'packages':
+            case 'favorites': inner.innerHTML = listHtml(); renderList(); break;
+            case 'changelog': inner.innerHTML = changelogHtml(); break;
+            case 'about': inner.innerHTML = aboutHtml(); break;
+            default: inner.innerHTML = overviewHtml();
+        }
+    }
+
+    /* ===== 详情抽屉 ===== */
+    function showDetail(name) {
+        const pkg = allPackages.find(p => p.name === name);
+        if (!pkg) return;
+        currentDetail = pkg;
+        lastFocus = document.activeElement;
+        const latest = pkg.versions[0] || {};
+        const deps = parseDepends(latest.depends);
+        const depsHtml = deps.length ? deps.map(d => allPackages.some(p => p.name === d)
+            ? `<button type="button" class="chip link" data-action="dep" data-dep="${esc(d)}">${svg('cube')}${esc(d)}</button>`
+            : `<span class="chip">${esc(d)}</span>`).join('') : '<span class="chip">无依赖</span>';
+        const archs = [...new Set(pkg.versions.map(v => v.arch).filter(Boolean))].join(' / ') || '未知';
+        const date = packageDate(pkg);
+        const shots = pkg.screenshots.length ? `<div class="detail-section"><h3>${svg('image')}截图</h3><div class="shots">${pkg.screenshots.map(s => `<img src="${esc(s)}" alt="${esc(pkg.displayName)} 截图" loading="lazy" data-action="shot" data-src="${esc(s)}" onerror="this.remove()">`).join('')}</div></div>` : '';
+        const versionsHtml = pkg.versions.map((v, i) => {
+            const size = v.downloadSize ? formatSize(v.downloadSize) : '';
+            const vd = fileDate(v.filename);
+            const meta = [v.arch || '未知架构', size, vd ? timeAgo(vd) : ''].filter(Boolean).join(' · ');
+            return `<div class="ver-item${i === 0 ? ' latest' : ''}">
+                <div class="ver-top">
+                    <div class="ver-info"><strong>v${esc(v.version || '?')}</strong>${i === 0 ? '<span class="latest-badge">最新</span>' : ''}<small>${esc(meta)}</small></div>
+                    <div class="ver-actions">
+                        <button type="button" class="icon-btn" data-action="ver-qr" data-filename="${esc(v.filename || '')}" aria-pressed="false" aria-label="显示下载二维码" title="二维码">${svg('qr')}</button>
+                        <button type="button" class="icon-btn" data-action="ver-copy" data-filename="${esc(v.filename || '')}" aria-label="复制下载链接" title="复制链接">${svg('copy')}</button>
+                        <button type="button" class="btn btn-soft btn-sm" data-action="ver-dl" data-filename="${esc(v.filename || '')}">${svg('download')}下载</button>
+                    </div>
+                </div>
+                <div class="ver-qr" hidden></div>
+            </div>`;
+        }).join('');
+        $('#drawerBody').innerHTML = `
+            <div class="detail-hero">
+                ${iconHtml(pkg, true)}
+                <div><h2 id="drawerTitle">${esc(pkg.displayName)}</h2><div class="pkg-id">${esc(pkg.name)}</div></div>
+            </div>
+            ${pkg.desc ? `<p class="detail-desc">${esc(pkg.desc)}</p>` : ''}
+            <div class="detail-grid">
+                <div class="detail-cell"><small>分类</small><span>${esc(pkg.section)}</span></div>
+                <div class="detail-cell"><small>作者</small><span>${esc(authorKey(pkg.author))}</span></div>
+                <div class="detail-cell"><small>下载大小</small><span>${latest.downloadSize ? esc(formatSize(latest.downloadSize)) : '未知'}</span></div>
+                <div class="detail-cell"><small>安装后大小</small><span>${latest.installedSize ? esc(formatInstalledSize(latest.installedSize)) : '未知'}</span></div>
+                <div class="detail-cell"><small>支持架构</small><span>${esc(archs)}</span></div>
+                <div class="detail-cell"><small>最近更新</small><span>${date ? esc(timeAgo(date)) : '未知'}</span></div>
+            </div>
+            <div class="detail-section"><h3>${svg('cube')}依赖</h3><div class="dep-list">${depsHtml}</div></div>
+            ${shots}
+            <div class="detail-section"><h3>${svg('download')}版本列表（${pkg.versions.length}）</h3><div class="ver-list">${versionsHtml}</div></div>
+            <div class="drawer-actions">
+                <button type="button" class="btn" data-action="share">${svg('share')}复制分享链接</button>
+                <button type="button" class="btn ${state.favorites.has(pkg.name) ? 'btn-soft' : ''}" data-action="fav" data-package="${esc(pkg.name)}">${svg(state.favorites.has(pkg.name) ? 'star-fill' : 'star', state.favorites.has(pkg.name) ? 'fill' : '')}${state.favorites.has(pkg.name) ? '已收藏' : '收藏插件'}</button>
+            </div>`;
+        $('#drawer').classList.add('show');
+        $('#drawer').setAttribute('aria-hidden', 'false');
+        $('#scrim').classList.add('show');
+        $('#drawerBody').scrollTop = 0;
+        history.replaceState(null, '', '?pkg=' + encodeURIComponent(pkg.name));
+        setTimeout(() => $('[data-action="close-drawer"]', $('#drawer'))?.focus(), 50);
+    }
+    function closeDrawer() {
+        if (!$('#drawer').classList.contains('show')) return;
+        $('#drawer').classList.remove('show');
+        $('#drawer').setAttribute('aria-hidden', 'true');
+        $('#scrim').classList.remove('show');
+        history.replaceState(null, '', location.pathname + location.hash);
+        if (lastFocus instanceof HTMLElement) lastFocus.focus();
+    }
+    function openLightbox(src) {
+        $('#lightboxImg').src = src;
+        $('#lightbox').classList.add('show');
+        $('#lightbox').setAttribute('aria-hidden', 'false');
+    }
+    function closeLightbox() {
+        $('#lightbox').classList.remove('show');
+        $('#lightbox').setAttribute('aria-hidden', 'true');
+    }
+
+    /* ===== 下载 / 收藏 ===== */
+    function downloadFile(filename, packageName) {
+        if (!filename) { showToast('下载地址未找到'); return; }
+        window.open(REPO_BASE + filename, '_blank', 'noopener');
+        closeDrawer();
+        showToast('已开始下载');
+        if (packageName) fetch(COUNTER_BASE + encodeURIComponent(packageName) + '/up', { mode: 'cors' }).then(() => { counts[packageName] = (counts[packageName] || 0) + 1; render(); }).catch(() => {});
+    }
+    function toggleFavorite(name) {
+        if (state.favorites.has(name)) { state.favorites.delete(name); showToast('已取消收藏'); }
+        else { state.favorites.add(name); showToast('已加入收藏'); }
+        store.set(STORAGE.favorites, [...state.favorites]);
+        if (state.view === 'favorites') render(); else { syncNav(); renderList(); }
+    }
+
+    /* ===== 搜索聚焦 ===== */
+    function focusSearch() {
+        const doFocus = () => { const input = $('#searchInput'); if (input) { input.focus(); input.select(); } };
+        if (state.view !== 'packages' && state.view !== 'favorites') { navigate('packages'); setTimeout(doFocus, 60); }
+        else doFocus();
+    }
+
+    /* ===== 事件：顶栏（委托） ===== */
+    const topbar = $('#topbar');
+    topbar.addEventListener('input', (e) => {
+        if (e.target.id !== 'searchInput') return;
+        state.search = e.target.value;
+        state.visible = PAGE_SIZE;
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(renderList, 120);
+    });
+    topbar.addEventListener('change', (e) => {
+        const id = e.target.id;
+        if (id === 'sectionFilter') state.section = e.target.value;
+        else if (id === 'archFilter') state.arch = e.target.value;
+        else if (id === 'authorFilter') state.author = e.target.value;
+        else if (id === 'sortSelect') state.sort = e.target.value;
+        else return;
+        state.visible = PAGE_SIZE;
+        renderList();
+    });
+    topbar.addEventListener('focusin', (e) => { if (e.target.id === 'searchInput' && !state.search.trim()) renderSearchHistory(); });
+    topbar.addEventListener('focusout', (e) => {
+        if (e.target.id !== 'searchInput') return;
+        setTimeout(() => { const box = $('#searchHistory'); if (box) box.hidden = true; }, 150);
+    });
+
+    /* ===== 事件：全局（委托） ===== */
+    document.addEventListener('click', (e) => {
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const action = el.dataset.action;
+        const pkgEl = el.closest('[data-package]');
+        const name = el.dataset.package || pkgEl?.dataset.package;
+        switch (action) {
+            case 'theme-mode': setThemeMode(el.dataset.mode); break;
+            case 'copy-url': copyText(REPO_BASE, '源地址已复制'); break;
+            case 'detail': if (name) showDetail(name); break;
+            case 'fav': if (name) toggleFavorite(name); break;
+            case 'download': {
+                if (!name) break;
+                const pkg = allPackages.find(p => p.name === name);
+                if (!pkg) break;
+                if (pkg.versions.length === 1) downloadFile(pkg.versions[0].filename, pkg.name);
+                else showDetail(name);
+                break;
             }
-            copyText(REPO_BASE + latest.filename, '下载链接已复制');
-        });
-        $('#searchInput').addEventListener('input', applyFilters);
-        $('#sectionFilter').addEventListener('change', applyFilters);
-        $('#archFilter').addEventListener('change', applyFilters);
-        document.querySelectorAll('.sort-btn').forEach(button => button.addEventListener('click', () => setSort(button.dataset.sort)));
-
-        $('#pkgList').addEventListener('click', event => {
-            const action = event.target.closest('[data-action]');
-            if (!action) return;
-            const packageName = action.closest('[data-package]')?.dataset.package;
-            if (!packageName) return;
-            if (action.dataset.action === 'detail') showDetailModal(packageName);
-            if (action.dataset.action === 'download') showVersionModal(packageName);
-        });
-
-        $('#versionList').addEventListener('click', event => {
-            const item = event.target.closest('[data-version-index]');
-            if (!item || !currentVersionPkg) return;
-            const version = currentVersionPkg.versions[Number(item.dataset.versionIndex)];
-            if (version) downloadFile(version.filename, currentVersionPkg.name);
-        });
-
-        $('#detailContent').addEventListener('click', event => {
-            const dependency = event.target.closest('[data-dependency]');
-            if (dependency) {
-                showDetailModal(dependency.dataset.dependency);
-                return;
+            case 'load-more': state.visible += PAGE_SIZE; renderList(); break;
+            case 'clear-filters':
+                state.search = ''; state.section = ''; state.arch = ''; state.author = ''; state.visible = PAGE_SIZE;
+                render();
+                break;
+            case 'retry': setStatus('loading', '正在连接仓库…'); loadPackages(); break;
+            case 'refresh': setStatus('loading', '正在刷新…'); loadPackages(); showToast('已刷新插件列表'); break;
+            case 'view-mode':
+                state.mode = el.dataset.mode; store.set(STORAGE.mode, state.mode);
+                $$('[data-action="view-mode"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode)));
+                renderList();
+                break;
+            case 'to-top': $('#content').scrollTo({ top: 0, behavior: 'smooth' }); break;
+            case 'close-drawer': closeDrawer(); break;
+            case 'close-lightbox': closeLightbox(); break;
+            case 'shot': openLightbox(el.dataset.src); break;
+            case 'dep': showDetail(el.dataset.dep); break;
+            case 'ver-dl': if (currentDetail) downloadFile(el.dataset.filename, currentDetail.name); break;
+            case 'ver-copy': copyText(REPO_BASE + el.dataset.filename, '下载链接已复制'); break;
+            case 'ver-qr': {
+                const box = el.closest('.ver-item')?.querySelector('.ver-qr');
+                if (!box) break;
+                const open = el.getAttribute('aria-pressed') === 'true';
+                el.setAttribute('aria-pressed', String(!open));
+                if (open) { box.hidden = true; break; }
+                const url = REPO_BASE + el.dataset.filename;
+                const qr = makeQr(url);
+                box.innerHTML = (qr || '<div class="qr-missing">二维码组件未加载</div>') + `<small>用相机或包管理器扫码下载此版本<br><span class="mono" style="font-size:10px">${esc(el.dataset.filename)}</span></small>`;
+                box.hidden = false;
+                break;
             }
-            const item = event.target.closest('[data-version-index]');
-            if (item && currentDetailPkg) {
-                const version = currentDetailPkg.versions[Number(item.dataset.versionIndex)];
-                if (version) downloadFile(version.filename, currentDetailPkg.name);
+            case 'share':
+                if (currentDetail) copyText(location.origin + location.pathname + '?pkg=' + encodeURIComponent(currentDetail.name), '分享链接已复制');
+                break;
+            case 'use-history': {
+                const input = $('#searchInput');
+                if (input) { input.value = el.dataset.value; state.search = el.dataset.value; state.visible = PAGE_SIZE; renderList(); input.focus(); }
+                break;
             }
-        });
+            case 'clear-history': state.history = []; store.set(STORAGE.history, []); renderSearchHistory(); break;
+        }
+    });
 
-        document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => closeModal(button.dataset.close)));
-        document.querySelectorAll('.modal-mask').forEach(mask => mask.addEventListener('click', event => {
-            if (event.target === mask) closeModal(mask.id);
-        }));
-        document.addEventListener('keydown', event => {
-            if (event.key !== 'Escape') return;
-            const visibleModals = document.querySelectorAll('.modal-mask.show');
-            if (visibleModals.length) closeModal(visibleModals[visibleModals.length - 1].id);
-        });
+    // 概览页“按下载量排序”快捷入口
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('[data-sort="downloads"]');
+        if (link) state.sort = 'downloads';
+    });
 
-        syncTheme();
-        (async () => {
-            await loadPkgDates();
-            await loadPackages();
-        })();
-    </script>
+    // 搜索回车记录历史
+    topbar.addEventListener('keydown', (e) => {
+        if (e.target.id === 'searchInput' && e.key === 'Enter') { pushHistory(state.search); $('#searchHistory') && ($('#searchHistory').hidden = true); }
+    });
+
+    // 键盘快捷键
+    document.addEventListener('keydown', (e) => {
+        const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); focusSearch(); return; }
+        if (e.key === '/' && !typing) { e.preventDefault(); focusSearch(); return; }
+        if (e.key === 'Escape') {
+            if ($('#lightbox').classList.contains('show')) { closeLightbox(); return; }
+            if ($('#drawer').classList.contains('show')) { closeDrawer(); return; }
+            const box = $('#searchHistory'); if (box) box.hidden = true;
+        }
+    });
+
+    // 滚动：进度条 + 回到顶部
+    const content = $('#content');
+    content.addEventListener('scroll', () => {
+        const max = content.scrollHeight - content.clientHeight;
+        $('#progressBar').style.width = max > 0 ? Math.min(100, content.scrollTop / max * 100) + '%' : '0%';
+        $('#toTop').classList.toggle('show', content.scrollTop > 320);
+    }, { passive: true });
+
+    /* ===== 初始化 ===== */
+    state.favorites = new Set(store.get(STORAGE.favorites, []));
+    state.history = store.get(STORAGE.history, []);
+    state.mode = ['grid', 'list', 'compact'].includes(store.get(STORAGE.mode, 'grid')) ? store.get(STORAGE.mode, 'grid') : 'grid';
+    applyTheme();
+    state.view = parseHash();
+    render();
+    (async () => {
+        await Promise.all([loadPkgDates(), loadChangelog()]);
+        syncNav();
+        await loadPackages();
+        // 二维码脚本为 defer 加载，稍后再渲染一次概览补齐二维码
+        if (typeof qrcode === 'function' && state.view === 'overview' && !$('.qr-panel svg')) render();
+    })();
+    window.addEventListener('load', () => { if (state.view === 'overview' && !$('.qr-panel svg') && typeof qrcode === 'function') render(); });
+})();
+</script>
 </body>
 </html>
