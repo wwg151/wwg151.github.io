@@ -22,6 +22,24 @@
       "views" : [
         {
           "class" : "DepictionHeaderView",
+          "title" : "1.5.2"
+        },
+        {
+          "class" : "DepictionMarkdownView",
+          "markdown" : "1.锁屏：修复开启「隐藏上方解锁提示」「隐藏下方解锁提示」或「隐藏向上轻扫使用面容 ID 或输入密码提示」后，日期行副标题、面容 ID 引导等位置仍偶尔显示「向上轻扫以解锁」「向上轻扫以打开」「向下看以解锁」等提示的问题。  \n2.其他bug修复优化。",
+          "repoDockNoteSource" : "1.锁屏：修复开启「隐藏上方解锁提示」「隐藏下方解锁提示」或「隐藏向上轻扫使用面容 ID 或输入密码提示」后，日期行副标题、面容 ID 引导等位置仍偶尔显示「向上轻扫以解锁」「向上轻扫以打开」「向下看以解锁」等提示的问题。\n2.其他bug修复优化。",
+          "useSpacing" : true
+        },
+        {
+          "class" : "DepictionSubheaderView",
+          "title" : "更新日期：2027-01-02",
+          "useBoldText" : false
+        },
+        {
+          "class" : "DepictionSeparatorView"
+        },
+        {
+          "class" : "DepictionHeaderView",
           "title" : "1.5.1"
         },
         {
